@@ -84,3 +84,16 @@ export interface BlogArticle {
   author: string;
   image: string; // url key
 }
+
+export type UserRole = 'super_admin' | 'content_manager' | 'patient_records_manager' | 'patient';
+
+export interface Profile {
+  id: string;
+  full_name: string;
+  email: string;
+  role: UserRole;
+  phone: string | null;
+  status: 'active' | 'suspended';
+  created_at: string;
+  updated_at: string;
+}
