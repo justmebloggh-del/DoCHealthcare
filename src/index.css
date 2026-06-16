@@ -1,0 +1,80 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* High fidelity color system for DOC HEALTHCARE */
+  --color-slate-50: #f5f7fa;   /* Light Gray section background */
+  --color-slate-100: #eef2f6;  /* Soft divider gray */
+  --color-slate-200: #e2e8f0;  /* Border gray */
+  --color-slate-250: #cbd5e1;  /* Medium gray */
+  --color-slate-300: #94a3b8;  /* Muted gray text/border */
+  --color-slate-350: #64748b;  /* Sub-text gray */
+  --color-slate-400: #4a5568;  /* Secondary text gray */
+
+  /* Text color mapping to elite dark-slate/charcoal-black */
+  --color-slate-500: #475569;  /* Muted body text */
+  --color-slate-505: #334155;
+  --color-slate-530: #1e293b;
+  --color-slate-550: #1e293b;
+  --color-slate-650: #d6001c;  /* Direct Brand Red override */
+  --color-slate-600: #1a1a1a;  /* Primary Dark Text */
+  --color-slate-605: #1a1a1a;
+  --color-slate-700: #1a1a1a;  /* Main text */
+  --color-slate-755: #111827;
+  --color-slate-705: #1a1a1a;
+  --color-slate-800: #111827;  /* Muted black headings */
+  --color-slate-850: #0f172a;  
+  --color-slate-900: #0f172a;  /* Deep dark elements */
+  --color-slate-950: #090d16;  /* Slate near-black */
+
+  /* Brand Red Accent Mapping (#D6001C) */
+  --color-emerald-50: #fff5f5;      /* Brand Red soft tint */
+  --color-emerald-100: #fee2e2;
+  --color-emerald-105: #fecaca;
+  --color-emerald-150: #fca5a5;
+  --color-emerald-200: #fecaca;
+  --color-emerald-300: #f9a8a8;
+  --color-emerald-350: #d6001c;     /* Brand red highlight font */
+  --color-emerald-400: #f87171;
+  --color-emerald-500: #d6001c;     /* Button filled brand red */
+  --color-emerald-555: #d6001c;
+  --color-emerald-600: #d6001c;     /* Main interactive red */
+  --color-emerald-605: #d6001c;
+  --color-emerald-650: #b91c1c;     /* Hover states red */
+  --color-emerald-700: #b91c1c;
+  --color-emerald-705: #b91c1c;
+  --color-emerald-800: #991b1b;
+  --color-emerald-850: #7f1d1d;
+  --color-emerald-900: #450a0a;
+  --color-emerald-950: #3b0707;
+
+  /* Alert Red mappings */
+  --color-teal-50: #fff5f5;
+  --color-teal-100: #ffe3e3;
+  --color-teal-200: #ffc9c9;
+  --color-teal-500: #d6001c;
+  --color-teal-600: #d6001c;
+  --color-teal-700: #b91c1c;
+  --color-teal-750: #991b1b;
+  --color-teal-905: #991b1b;
+  --color-teal-950: #450a0a;
+
+  /* Custom Red Palette variables */
+  --color-brand-red: #d6001c;
+
+  --animate-marquee: marquee 30s linear infinite;
+
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-100%);
+    }
+  }
+}
+
+
