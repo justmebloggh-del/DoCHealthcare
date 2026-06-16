@@ -170,7 +170,7 @@ export default function QuickHealthTips() {
             <h2 className="text-2xl md:text-3xl font-black text-slate-900 dark:text-white tracking-tight">
               Quick Health Tips &amp; Triage Guides
             </h2>
-            <p className="text-xs text-slate-500 dark:text-slate-400 max-w-xl">
+            <p className="text-xs text-amber-500 dark:text-amber-400 max-w-xl">
               Preventative clinical actions designed by DOC specialists to support safe physical therapy, obstetric comfort, and heart health daily.
             </p>
           </div>

@@ -235,8 +235,8 @@ ET`;
         
         {/* Banner header */}
         <div className="text-center max-w-2xl mx-auto space-y-3 mb-10">
-          <span className="text-xs font-extrabold text-red-650 uppercase tracking-widest bg-red-50 dark:bg-red-950/40 px-3.5 py-1 rounded-full border border-red-100/30 inline-flex items-center gap-1.5">
-            <Activity size={12} className="text-red-600 animate-pulse" />
+          <span className="text-xs font-extrabold text-amber-950 uppercase tracking-widest bg-amber-400 px-3.5 py-1 rounded-full border border-amber-500 inline-flex items-center gap-1.5">
+            <Activity size={12} className="text-amber-900 animate-pulse" />
             <span>DOC HEALTHCARE Patient Portal</span>
           </span>
           <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white">

@@ -1,7 +1,7 @@
 import React from 'react';
 import { Page } from '../types';
 import { HOSPITAL_INFO } from '../data';
-import { Heart, MapPin, Phone, Mail, ChevronRight, ShieldCheck, Facebook, Clock } from 'lucide-react';
+import { Heart, MapPin, Phone, Mail, ChevronRight, ShieldCheck, Facebook, Clock, Lock } from 'lucide-react';
 
 interface FooterProps {
   setCurrentPage: (page: Page) => void;
@@ -97,13 +97,13 @@ export default function Footer({ setCurrentPage }: FooterProps) {
             
             <div className="space-y-1">
               <span className="text-slate-550 font-bold uppercase block text-[9px]">Main Clinic Hub</span>
-              <p className="text-slate-705 leading-snug">Teshie Roman Junction (opposite Bus Stop)</p>
+              <p className="text-amber-500 leading-snug">Teshie Roman Junction (opposite Bus Stop)</p>
               <p className="text-red-600 font-mono text-[10px] font-bold">{HOSPITAL_INFO.locations[0].phone}</p>
             </div>
 
             <div className="space-y-1">
               <span className="text-slate-550 font-bold uppercase block text-[9px]">IPD &amp; Laboratory Hub</span>
-              <p className="text-slate-705 leading-snug">Teshie Beach Road, Accra, Ghana</p>
+              <p className="text-amber-500 leading-snug">Teshie Beach Road, Accra, Ghana</p>
               <p className="text-red-600 font-mono text-[10px] font-bold">{HOSPITAL_INFO.locations[1].phone}</p>
             </div>
 
@@ -185,7 +185,7 @@ export default function Footer({ setCurrentPage }: FooterProps) {
       <div className="bg-slate-100 py-6 px-4 text-center text-[11px] text-slate-500 border-t border-slate-300">
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-4">
           <p className="text-slate-600">© 2026 DOC Healthcare Portal. All rights reserved. Built with digital medical platform standards.</p>
-          <div className="flex gap-4 text-slate-600">
+          <div className="flex flex-wrap gap-4 text-slate-600 items-center">
             <a href="#privacy" className="hover:underline">Patient Privacy Expectations</a>
             <span>&bull;</span>
             <a href="#terms" className="hover:underline">Community Clinic Terms of Service</a>
@@ -193,6 +193,14 @@ export default function Footer({ setCurrentPage }: FooterProps) {
             <span className="text-[10px] bg-red-50 border border-red-200 text-red-650 px-1.5 py-0.5 rounded uppercase font-bold tracking-widest font-mono select-none">
               Teshie &bull; Accra &bull; Ghana
             </span>
+            <span>&bull;</span>
+            <a
+              href="/admin/login"
+              className="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-widest text-slate-400 hover:text-[#D6001C] transition-colors"
+            >
+              <Lock size={10} />
+              Staff Admin
+            </a>
           </div>
         </div>
       </div>

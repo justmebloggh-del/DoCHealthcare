@@ -170,7 +170,7 @@ export default function BookingView({
           
           {/* Left Column: Form Info guidelines */}
           <div className="lg:col-span-5 space-y-6">
-            <span className="text-xs font-extrabold text-emerald-600 dark:text-emerald-400 uppercase tracking-widest bg-emerald-50 dark:bg-emerald-950/40 px-3 py-1 rounded-full border border-emerald-100/20 inline-block">
+            <span className="text-xs font-extrabold text-amber-950 uppercase tracking-widest bg-amber-400 px-3 py-1 rounded-full border border-amber-500 inline-block">
               Registration Portal
             </span>
             <h2 className="text-3xl font-extrabold text-slate-905 dark:text-white tracking-tight">

@@ -52,7 +52,7 @@ export default function ServicesView({ setCurrentPage, setSelectedDeptId }: Serv
       
       {/* Page header */}
       <div className="text-center max-w-3xl mx-auto space-y-3 mb-12">
-        <span className="text-xs font-extrabold text-emerald-600 dark:text-emerald-400 uppercase tracking-widest bg-emerald-50 dark:bg-emerald-950/40 px-3 py-1 rounded-full border border-emerald-100/20">
+        <span className="text-xs font-extrabold text-amber-950 uppercase tracking-widest bg-amber-400 px-3 py-1 rounded-full border border-amber-500">
           Our Departments
         </span>
         <h2 className="text-3xl md:text-4xl font-extrabold text-slate-905 dark:text-white tracking-tight">
@@ -91,7 +91,7 @@ export default function ServicesView({ setCurrentPage, setSelectedDeptId }: Serv
                   {dept.name}
                 </h4>
                 <p className={`text-[10px] truncate ${
-                  activeDeptId === dept.id ? 'text-emerald-100' : 'text-slate-400'
+                  activeDeptId === dept.id ? 'text-emerald-100' : 'text-amber-500'
                 }`}>
                   Lead: {dept.headOfDepartment.split(',')[0]}
                 </p>
@@ -130,14 +130,14 @@ export default function ServicesView({ setCurrentPage, setSelectedDeptId }: Serv
                   </div>
                 </div>
 
-                <p className="text-xs text-slate-707 dark:text-slate-350 leading-relaxed font-sans pt-2">
+                <p className="text-xs text-amber-500 dark:text-amber-300 leading-relaxed font-sans pt-2">
                   {activeDept.description}
                 </p>
               </div>
 
               {/* Specific Offerings Checklist */}
               <div className="space-y-3">
-                <h4 className="text-xs font-black text-slate-400 uppercase tracking-widest block">
+                <h4 className="text-xs font-black text-amber-500 uppercase tracking-widest block">
                   Core Diagnostic &amp; Treatment Offerings
                 </h4>
                 
@@ -145,7 +145,7 @@ export default function ServicesView({ setCurrentPage, setSelectedDeptId }: Serv
                   {activeDept.servicesOffered.map((service, index) => (
                     <div 
                       key={index}
-                      className="p-3 bg-slate-50/70 dark:bg-slate-950/40 border border-slate-100 dark:border-slate-800/40 rounded-xl flex items-start gap-2 text-xs text-slate-800 dark:text-slate-300 font-medium"
+                      className="p-3 bg-slate-50/70 dark:bg-slate-950/40 border border-slate-100 dark:border-slate-800/40 rounded-xl flex items-start gap-2 text-xs text-amber-600 dark:text-amber-300 font-medium"
                     >
                       <CheckCircle2 className="w-4.5 h-4.5 text-emerald-500 shrink-0 mt-0.5" />
                       <span>{service}</span>
@@ -187,7 +187,7 @@ export default function ServicesView({ setCurrentPage, setSelectedDeptId }: Serv
 
               {/* Action Prompt */}
               <div className="pt-4 border-t border-slate-100 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4">
-                <div className="text-xs text-slate-500 max-w-sm text-center sm:text-left">
+                <div className="text-xs text-amber-500 max-w-sm text-center sm:text-left">
                   Ready to consult with DOC Healthcare specialists? Book now to reserve a digital clinical diagnostic file.
                 </div>
                 

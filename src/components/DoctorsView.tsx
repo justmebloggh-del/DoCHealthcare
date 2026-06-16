@@ -43,7 +43,7 @@ export default function DoctorsView({ setCurrentPage, setSelectedDoctorId }: Doc
       
       {/* Header */}
       <div className="text-center max-w-3xl mx-auto space-y-3 mb-10">
-        <span className="text-xs font-extrabold text-emerald-600 dark:text-emerald-400 uppercase tracking-widest bg-emerald-50 dark:bg-emerald-950/40 px-3 py-1 rounded-full border border-emerald-100/20">
+        <span className="text-xs font-extrabold text-amber-950 uppercase tracking-widest bg-amber-400 px-3 py-1 rounded-full border border-amber-500">
           Our Team
         </span>
         <h2 className="text-3xl md:text-4xl font-extrabold text-slate-905 dark:text-white tracking-tight">
@@ -170,7 +170,7 @@ export default function DoctorsView({ setCurrentPage, setSelectedDoctorId }: Doc
                 </div>
 
                 {/* Local bio text */}
-                <p className="text-xs text-slate-605 dark:text-slate-350 leading-relaxed font-sans">
+                <p className="text-xs text-amber-500 dark:text-amber-300 leading-relaxed font-sans">
                   {doc.bio}
                 </p>
 
@@ -179,10 +179,10 @@ export default function DoctorsView({ setCurrentPage, setSelectedDoctorId }: Doc
                   
                   {/* Days */}
                   <div className="space-y-1">
-                    <span className="text-slate-405 font-bold block uppercase tracking-wider text-[9px]">Consulting Days</span>
+                    <span className="text-amber-500 font-bold block uppercase tracking-wider text-[9px]">Consulting Days</span>
                     <div className="flex flex-wrap gap-1">
                       {doc.availability.map((day, idx) => (
-                        <span key={idx} className="px-1.5 py-0.5 bg-slate-101 dark:bg-slate-800 text-slate-700 dark:text-slate-300 rounded font-bold text-[9px]">
+                        <span key={idx} className="px-1.5 py-0.5 bg-slate-101 dark:bg-slate-800 text-amber-600 dark:text-amber-300 rounded font-bold text-[9px]">
                           {day.substring(0, 3)}
                         </span>
                       ))}
@@ -191,8 +191,8 @@ export default function DoctorsView({ setCurrentPage, setSelectedDoctorId }: Doc
 
                   {/* Shift */}
                   <div className="space-y-1">
-                    <span className="text-slate-405 font-bold block uppercase tracking-wider text-[9px]">Consulting Hours</span>
-                    <p className="font-semibold text-slate-800 dark:text-slate-205 flex items-center gap-1">
+                    <span className="text-amber-500 font-bold block uppercase tracking-wider text-[9px]">Consulting Hours</span>
+                    <p className="font-semibold text-amber-600 dark:text-amber-300 flex items-center gap-1">
                       <Clock size={12} className="text-emerald-500" />
                       <span>{doc.timeSlot}</span>
                     </p>
@@ -206,7 +206,7 @@ export default function DoctorsView({ setCurrentPage, setSelectedDoctorId }: Doc
               <div className="bg-slate-50 dark:bg-slate-950/70 py-4 px-6 border-t border-slate-100 dark:border-slate-805 flex items-center justify-between">
                 <div className="flex items-center gap-1.5 text-xs">
                   <MapPin size={13} className="text-emerald-600" />
-                  <span className="font-bold text-slate-606 dark:text-slate-400 font-mono text-[11px]">
+                  <span className="font-bold text-amber-500 dark:text-amber-400 font-mono text-[11px]">
                     {doc.location} Clinic
                   </span>
                 </div>

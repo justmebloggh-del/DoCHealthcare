@@ -37,7 +37,7 @@ export default function Header({ currentPage, setCurrentPage, darkMode, toggleDa
       <div className="bg-white border-b border-rose-100 text-slate-905 text-[11px] py-2 px-4 shadow-sm">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-2">
           <div className="flex flex-wrap items-center justify-center md:justify-start gap-4 text-center md:text-left font-semibold">
-            <span className="flex items-center gap-1.5 text-slate-705">
+            <span className="flex items-center gap-1.5 text-amber-500">
               <span>📍</span>
               <span>Teshie Beach Road &bull; Teshie, Ghana</span>
             </span>

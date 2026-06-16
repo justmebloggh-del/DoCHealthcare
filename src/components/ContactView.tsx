@@ -86,7 +86,7 @@ export default function ContactView({ setCurrentPage }: ContactViewProps) {
       
       {/* Page Header */}
       <div className="text-center max-w-3xl mx-auto space-y-3">
-        <span className="text-xs font-extrabold text-emerald-600 dark:text-emerald-400 uppercase tracking-widest bg-emerald-50 dark:bg-emerald-950/40 px-3 py-1 rounded-full border border-emerald-100/20 inline-block">
+        <span className="text-xs font-extrabold text-amber-950 uppercase tracking-widest bg-amber-400 px-3 py-1 rounded-full border border-amber-500 inline-block">
           Connect With Us
         </span>
         <h2 className="text-3xl md:text-4xl font-extrabold text-slate-905 dark:text-white tracking-tight">
@@ -106,7 +106,7 @@ export default function ContactView({ setCurrentPage }: ContactViewProps) {
             <MapPin size={20} />
           </div>
           <h4 className="font-bold text-sm text-slate-905 dark:text-white uppercase tracking-wider">Roman Junction Clinic</h4>
-          <p className="text-xs text-slate-505 dark:text-slate-400">Teshie Roman Junction (opposite Bus Stop), Accra</p>
+          <p className="text-xs text-amber-500 dark:text-amber-400">Teshie Roman Junction (opposite Bus Stop), Accra</p>
           <a href={`tel:${HOSPITAL_INFO.locations[0].phone}`} className="text-sm font-extrabold text-emerald-600 dark:text-emerald-400 hover:underline block pt-2">
             {HOSPITAL_INFO.locations[0].phone}
           </a>
@@ -118,7 +118,7 @@ export default function ContactView({ setCurrentPage }: ContactViewProps) {
             <MapPin size={20} />
           </div>
           <h4 className="font-bold text-sm text-slate-905 dark:text-white uppercase tracking-wider">Beach Road OPD & Lab</h4>
-          <p className="text-xs text-slate-505 dark:text-slate-400">Teshie Beach Road, Accra, Ghana</p>
+          <p className="text-xs text-amber-500 dark:text-amber-400">Teshie Beach Road, Accra, Ghana</p>
           <a href={`tel:${HOSPITAL_INFO.locations[1].phone}`} className="text-sm font-extrabold text-emerald-600 dark:text-emerald-400 hover:underline block pt-2">
             {HOSPITAL_INFO.locations[1].phone}
           </a>
@@ -130,7 +130,7 @@ export default function ContactView({ setCurrentPage }: ContactViewProps) {
             <MessageCircle size={20} />
           </div>
           <h4 className="font-bold text-sm text-slate-905 dark:text-white uppercase tracking-wider">WhatsApp Line</h4>
-          <p className="text-xs text-slate-505 dark:text-slate-400">Instant triage assistance and yellow card review</p>
+          <p className="text-xs text-amber-500 dark:text-amber-400">Instant triage assistance and yellow card review</p>
           <a 
             href={`https://wa.me/${HOSPITAL_INFO.whatsappNumber}`} 
             target="_blank" 
@@ -147,7 +147,7 @@ export default function ContactView({ setCurrentPage }: ContactViewProps) {
             <Mail size={20} />
           </div>
           <h4 className="font-bold text-sm text-slate-905 dark:text-white uppercase tracking-wider">OPD Help Email</h4>
-          <p className="text-xs text-slate-505 dark:text-slate-400">Send general diagnostic logs or referral cards</p>
+          <p className="text-xs text-amber-500 dark:text-amber-400">Send general diagnostic logs or referral cards</p>
           <a href={`mailto:${HOSPITAL_INFO.email}`} className="text-sm font-extrabold text-emerald-600 dark:text-emerald-400 hover:underline block pt-2">
             {HOSPITAL_INFO.email}
           </a>
@@ -159,7 +159,7 @@ export default function ContactView({ setCurrentPage }: ContactViewProps) {
             <Facebook size={20} />
           </div>
           <h4 className="font-bold text-sm text-slate-905 dark:text-white uppercase tracking-wider">Facebook Page</h4>
-          <p className="text-xs text-slate-505 dark:text-slate-400">Join our active social health community page</p>
+          <p className="text-xs text-amber-500 dark:text-amber-400">Join our active social health community page</p>
           <a 
             href={HOSPITAL_INFO.facebookUrl} 
             target="_blank" 
@@ -188,7 +188,7 @@ export default function ContactView({ setCurrentPage }: ContactViewProps) {
             <h4 className="font-extrabold text-sm text-slate-905 dark:text-white uppercase tracking-wider">
               24/7/365 Clinical Operations &amp; Support Assistance
             </h4>
-            <p className="text-xs text-slate-505 dark:text-slate-400 leading-relaxed max-w-2xl">
+            <p className="text-xs text-amber-500 dark:text-amber-400 leading-relaxed max-w-2xl">
               We never close! Our medical diagnostic centers, emergency ambulance dispatches, critical laboratory assessments, and walk-in clinical outposts at Roman Junction and Beach Road operate continuously on all public holidays and weekends.
             </p>
           </div>

@@ -362,7 +362,7 @@ export default function AboutView() {
           
           <div className="text-center max-w-2xl mx-auto space-y-2 mb-12">
             <h3 className="text-2xl font-extrabold text-slate-905 dark:text-white">Our Driving Purpose</h3>
-            <p className="text-xs text-slate-505 dark:text-slate-400 font-medium font-mono uppercase tracking-wider">Reliable Diagnostics, Comprehensive Screenings</p>
+            <p className="text-xs text-amber-500 dark:text-amber-400 font-medium font-mono uppercase tracking-wider">Reliable Diagnostics, Comprehensive Screenings</p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -373,7 +373,7 @@ export default function AboutView() {
                 <Target className="w-5 h-5" />
               </div>
               <h4 className="text-base font-extrabold text-slate-905 dark:text-white uppercase tracking-wider mb-2">Our Mission</h4>
-              <p className="text-xs text-slate-605 dark:text-slate-400 leading-relaxed">
+              <p className="text-xs text-amber-500 dark:text-amber-400 leading-relaxed">
                 To provide quality, highly affordable, and extremely accurate diagnostic evaluations, drug delivery, and hands-on professional medical training to secure our Teshie community footprint.
               </p>
             </div>
@@ -384,7 +384,7 @@ export default function AboutView() {
                 <Eye className="w-5 h-5" />
               </div>
               <h4 className="text-base font-extrabold text-slate-905 dark:text-white uppercase tracking-wider mb-2">Our Vision</h4>
-              <p className="text-xs text-slate-605 dark:text-slate-400 leading-relaxed">
+              <p className="text-xs text-amber-500 dark:text-amber-400 leading-relaxed">
                 To stand as Ghana's most localized, rapid, and compassionate outpatient screening, ob/gyn wellness scan, and continuous training center with robust community partnerships.
               </p>
             </div>
@@ -395,7 +395,7 @@ export default function AboutView() {
                 <Sparkles className="w-5 h-5" />
               </div>
               <h4 className="text-base font-extrabold text-slate-905 dark:text-white uppercase tracking-wider mb-2">Our Values</h4>
-              <p className="text-xs text-slate-605 dark:text-slate-450 leading-relaxed">
+              <p className="text-xs text-amber-500 dark:text-amber-400 leading-relaxed">
                 We are anchored in accuracy of diagnostic details, compassionate pricing structures, professional medical instruction, absolute confidentiality, and round-the-clock reliability.
               </p>
             </div>
@@ -484,7 +484,7 @@ export default function AboutView() {
                     </p>
                   </div>
 
-                  <p className="text-xs text-slate-605 dark:text-slate-405 leading-relaxed pt-2 border-t border-slate-100 dark:border-slate-805">
+                  <p className="text-xs text-amber-500 dark:text-amber-400 leading-relaxed pt-2 border-t border-slate-100 dark:border-slate-805">
                     {leader.bio}
                   </p>
                 </div>
