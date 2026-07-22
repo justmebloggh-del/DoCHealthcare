@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Page, AppointmentInput, Appointment } from '../types';
 import { DEPARTMENTS, DOCTORS, HOSPITAL_INFO } from '../data';
+import { submitPreRegistration } from '../lib/publicForms';
 import { 
   Calendar, 
   User, 
@@ -50,6 +51,7 @@ export default function BookingView({
   const [errors, setErrors] = useState<{ [key: string]: string }>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [successAppointment, setSuccessAppointment] = useState<Appointment | null>(null);
+  const [submitError, setSubmitError] = useState<string | null>(null);
 
   // Sync state if props change from parent
   useEffect(() => {
@@ -120,46 +122,60 @@ export default function BookingView({
     return Object.keys(tempErrors).length === 0;
   };
 
-  const handleBookingSubmit = (e: React.FormEvent) => {
+  const handleBookingSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!validateForm()) return;
 
     setIsSubmitting(true);
+    setSubmitError(null);
 
-    // Simulate short network delay
-    setTimeout(() => {
-      const chosenDoctor = DOCTORS.find(d => d.id === doctorId);
-      const chosenDept = DEPARTMENTS.find(d => d.id === deptId);
+    const chosenDoctor = DOCTORS.find(d => d.id === doctorId);
+    const chosenDept = DEPARTMENTS.find(d => d.id === deptId);
 
-      const newAppointment: Appointment = {
-        id: `DOC-${Math.floor(100000 + Math.random() * 900000)}`,
-        fullName,
-        phone: phoneNumber,
-        email,
-        departmentId: deptId,
-        doctorId: doctorId,
-        date,
-        timeSlot,
-        symptoms,
-        createdAt: new Date().toISOString(),
-        status: 'Confirmed'
-      };
+    const error = await submitPreRegistration({
+      fullName,
+      phone: phoneNumber,
+      email,
+      department: chosenDept?.name,
+      doctor: chosenDoctor?.name,
+      requestedDate: date,
+      timeSlot,
+      reason: symptoms,
+    });
 
-      setSuccessAppointment(newAppointment);
-      setIsSubmitting(false);
+    setIsSubmitting(false);
+    if (error) {
+      setSubmitError(error);
+      return;
+    }
 
-      // Clean form inputs
-      setFullName('');
-      setPhoneNumber('');
-      setEmail('');
-      setSymptoms('');
-      setDate('');
-      setTimeSlot('');
-      
-      // Clean selections in parent as well
-      if (setSelectedDeptId) setSelectedDeptId('');
-      if (setSelectedDoctorId) setSelectedDoctorId('');
-    }, 1200);
+    const newAppointment: Appointment = {
+      id: `DOC-${Math.floor(100000 + Math.random() * 900000)}`,
+      fullName,
+      phone: phoneNumber,
+      email,
+      departmentId: deptId,
+      doctorId: doctorId,
+      date,
+      timeSlot,
+      symptoms,
+      createdAt: new Date().toISOString(),
+      status: 'Confirmed'
+    };
+
+    setSuccessAppointment(newAppointment);
+
+    // Clean form inputs
+    setFullName('');
+    setPhoneNumber('');
+    setEmail('');
+    setSymptoms('');
+    setDate('');
+    setTimeSlot('');
+
+    // Clean selections in parent as well
+    if (setSelectedDeptId) setSelectedDeptId('');
+    if (setSelectedDoctorId) setSelectedDoctorId('');
   };
 
   return (
@@ -441,6 +457,12 @@ export default function BookingView({
 
               </div>
 
+              {submitError && (
+                <p className="text-xs text-rose-600 font-bold bg-rose-50 border border-rose-100 rounded-xl px-3.5 py-2.5 flex items-center gap-1.5">
+                  <AlertCircle size={12} /> {submitError}
+                </p>
+              )}
+
               {/* Submit Button */}
               <button
                 id="submit-booking-form-btn"
@@ -465,15 +487,15 @@ export default function BookingView({
             <div className="mx-auto w-12 h-12 rounded-full bg-white/15 flex items-center justify-center mb-2">
               <CheckCircle className="w-7 h-7 text-white" />
             </div>
-            <h3 className="text-xl font-extrabold tracking-tight">Consultation Slot Secured</h3>
-            <p className="text-xs text-emerald-100 font-medium">Your outpatient digital medical profile is compiled successfully</p>
+            <h3 className="text-xl font-extrabold tracking-tight">Consultation Request Received</h3>
+            <p className="text-xs text-emerald-100 font-medium">Our front desk will review your request and confirm your slot shortly</p>
           </div>
 
           <div className="p-6 md:p-8 space-y-6">
-            
+
             {/* Core Reference Details */}
             <div className="bg-slate-50 dark:bg-slate-950 p-5 rounded-2xl border border-slate-105 dark:border-slate-805 space-y-4 font-sans text-xs">
-              
+
               <div className="flex justify-between items-center pb-3 border-b border-slate-200/50 dark:border-slate-800">
                 <div>
                   <span className="text-slate-400 font-bold uppercase tracking-wider text-[9px] block">Booking Ref Code</span>
@@ -482,9 +504,9 @@ export default function BookingView({
                   </strong>
                 </div>
                 <div className="text-right">
-                  <span className="text-slate-400 font-bold uppercase tracking-wider text-[9px] block">Queue Status</span>
-                  <span className="bg-emerald-100 dark:bg-emerald-950/50 text-emerald-800 dark:text-emerald-305 px-2.5 py-1 rounded-full font-bold text-[10px] inline-block mt-0.5 border border-emerald-100/30">
-                    Confirmed Priority (A)
+                  <span className="text-slate-400 font-bold uppercase tracking-wider text-[9px] block">Status</span>
+                  <span className="bg-amber-100 dark:bg-amber-950/50 text-amber-800 dark:text-amber-305 px-2.5 py-1 rounded-full font-bold text-[10px] inline-block mt-0.5 border border-amber-100/30">
+                    Pending Review
                   </span>
                 </div>
               </div>

@@ -1,8 +1,8 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { ScrollText, Download, Filter } from 'lucide-react';
 import PageHeader from '../../components/PageHeader';
 import SearchBar from '../../components/SearchBar';
-import { mockAuditLogs } from '../../data/mockData';
+import { supabase } from '../../../lib/supabaseClient';
 
 const actionColors: Record<string, string> = {
   CREATE:  'bg-green-100 text-green-700 border-green-200',
@@ -16,22 +16,82 @@ const actionColors: Record<string, string> = {
 };
 
 const actions = ['All', 'CREATE', 'UPDATE', 'DELETE', 'VIEW', 'PUBLISH', 'APPROVE', 'SUSPEND'];
-const resources = ['All', 'profiles', 'patients', 'news_articles', 'pre_registrations', 'patient_documents'];
+const resources = ['All', 'profiles', 'staff_profiles', 'departments', 'patients', 'medical_records', 'documents', 'enquiries', 'pre_registrations', 'ambulance_requests'];
+
+interface AuditRow {
+  id: string;
+  actor_id: string | null;
+  action: string;
+  table_name: string;
+  record_id: string | null;
+  old_data: unknown;
+  new_data: unknown;
+  created_at: string;
+  actor_name: string;
+}
 
 export default function AuditLogs() {
+  const [logs, setLogs] = useState<AuditRow[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState<string | null>(null);
+
   const [search, setSearch] = useState('');
   const [action, setAction] = useState('All');
   const [resource, setResource] = useState('All');
 
-  const filtered = mockAuditLogs.filter(log => {
-    const matchSearch = log.user.toLowerCase().includes(search.toLowerCase()) || log.detail.toLowerCase().includes(search.toLowerCase());
+  useEffect(() => {
+    async function load() {
+      setLoading(true);
+      setLoadError(null);
+
+      const { data: rows, error } = await supabase
+        .from('audit_log')
+        .select('*')
+        .order('created_at', { ascending: false })
+        .limit(200);
+
+      if (error) {
+        setLoadError(error.message);
+        setLoading(false);
+        return;
+      }
+
+      const actorIds = [...new Set((rows ?? []).map(r => r.actor_id).filter(Boolean))] as string[];
+      let namesById: Record<string, string> = {};
+      if (actorIds.length > 0) {
+        const { data: actors } = await supabase.from('profiles').select('id, full_name, email').in('id', actorIds);
+        namesById = Object.fromEntries((actors ?? []).map(a => [a.id, a.full_name || a.email]));
+      }
+
+      setLogs(
+        (rows ?? []).map(r => ({
+          ...r,
+          actor_name: r.actor_id ? (namesById[r.actor_id] ?? 'Unknown user') : 'System',
+        }))
+      );
+      setLoading(false);
+    }
+    load();
+  }, []);
+
+  const filtered = logs.filter(log => {
+    const detail = summarize(log);
+    const matchSearch = log.actor_name.toLowerCase().includes(search.toLowerCase()) || detail.toLowerCase().includes(search.toLowerCase());
     const matchAction = action === 'All' || log.action === action;
-    const matchResource = resource === 'All' || log.resource === resource;
+    const matchResource = resource === 'All' || log.table_name === resource;
     return matchSearch && matchAction && matchResource;
   });
 
   function fmtTs(iso: string) {
     return new Date(iso).toLocaleDateString('en-GH', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit' });
+  }
+
+  function summarize(log: AuditRow) {
+    if (log.new_data && typeof log.new_data === 'object') {
+      const entries = Object.entries(log.new_data as Record<string, unknown>).slice(0, 3);
+      return entries.map(([k, v]) => `${k}: ${v}`).join(', ');
+    }
+    return log.record_id ? `record ${log.record_id}` : '';
   }
 
   return (
@@ -51,9 +111,18 @@ export default function AuditLogs() {
       <div className="bg-amber-50 border border-amber-200 rounded-xl p-4 mb-6 flex items-start gap-3">
         <ScrollText size={18} className="text-amber-600 shrink-0 mt-0.5" />
         <p className="text-xs text-amber-800">
-          <span className="font-bold">Audit logs are immutable.</span> All entries are append-only and cannot be deleted. Requires Supabase connection for real-time logging. Showing demo data.
+          <span className="font-bold">Audit logs are immutable.</span> Entries are written server-side by database
+          triggers on <code>staff_profiles</code> and role/status changes on <code>profiles</code> — nothing can
+          delete them via the client. Coverage is limited to what's wired to real tables so far (Phase 1); more
+          modules will log here as they move off mock data.
         </p>
       </div>
+
+      {loadError && (
+        <div className="mb-4 text-sm text-red-700 bg-red-50 border border-red-200 rounded-lg px-4 py-3">
+          Failed to load audit log: {loadError}
+        </div>
+      )}
 
       {/* Filters */}
       <div className="flex flex-wrap gap-3 mb-4">
@@ -88,30 +157,28 @@ export default function AuditLogs() {
               <th className="text-left px-5 py-3 font-semibold">Action</th>
               <th className="text-left px-5 py-3 font-semibold">Resource</th>
               <th className="text-left px-5 py-3 font-semibold">Detail</th>
-              <th className="text-left px-5 py-3 font-semibold">IP Address</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-gray-100">
             {filtered.map(log => (
               <tr key={log.id} className="hover:bg-gray-50 transition-colors">
-                <td className="px-5 py-3 text-[11px] text-gray-500 font-mono whitespace-nowrap">{fmtTs(log.timestamp)}</td>
-                <td className="px-5 py-3 text-sm text-gray-700 max-w-[180px] truncate">{log.user}</td>
+                <td className="px-5 py-3 text-[11px] text-gray-500 font-mono whitespace-nowrap">{fmtTs(log.created_at)}</td>
+                <td className="px-5 py-3 text-sm text-gray-700 max-w-[180px] truncate">{log.actor_name}</td>
                 <td className="px-5 py-3">
                   <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold border ${actionColors[log.action] ?? 'bg-gray-100 text-gray-600 border-gray-200'}`}>
                     {log.action}
                   </span>
                 </td>
                 <td className="px-5 py-3">
-                  <span className="text-[11px] bg-gray-100 text-gray-600 px-2 py-0.5 rounded-full font-medium font-mono">{log.resource}</span>
+                  <span className="text-[11px] bg-gray-100 text-gray-600 px-2 py-0.5 rounded-full font-medium font-mono">{log.table_name}</span>
                 </td>
-                <td className="px-5 py-3 text-xs text-gray-700 max-w-[240px] truncate" title={log.detail}>{log.detail}</td>
-                <td className="px-5 py-3 text-[11px] text-gray-400 font-mono">{log.ip}</td>
+                <td className="px-5 py-3 text-xs text-gray-700 max-w-[320px] truncate" title={summarize(log)}>{summarize(log)}</td>
               </tr>
             ))}
           </tbody>
         </table>
 
-        {filtered.length === 0 && (
+        {!loading && filtered.length === 0 && (
           <div className="py-12 text-center">
             <ScrollText size={32} className="text-gray-300 mx-auto mb-3" />
             <p className="text-sm text-gray-500">No audit entries match your filters</p>
@@ -119,8 +186,8 @@ export default function AuditLogs() {
         )}
 
         <div className="px-5 py-3 border-t border-gray-100 flex items-center justify-between text-xs text-gray-500">
-          <span>Showing {filtered.length} of {mockAuditLogs.length} log entries (demo)</span>
-          <span className="text-gray-400">Logs retained for 12 months</span>
+          <span>Showing {filtered.length} of {logs.length} log entries</span>
+          <span className="text-gray-400">Most recent 200 entries</span>
         </div>
       </div>
     </div>

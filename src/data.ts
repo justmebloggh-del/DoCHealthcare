@@ -141,6 +141,49 @@ export const DEPARTMENTS: Department[] = [
       "Automated Medication Refill programs",
       "Safe Disposal & Drug Interaction Cross-Checks"
     ]
+  },
+  {
+    id: "equipment",
+    name: "Medical Equipment & Consumables",
+    shortDescription: "Hiring and buying diathermy, ultrasound, ECG, suction, and CTG machines, plus patient monitors and consumables.",
+    description: "DOC HEALTHCARE supplies healthcare facilities and independent practitioners with reliable medical equipment and consumables, available for both short-term hire and outright purchase. Based at our Teshie Roman Junction / Teshie 1st Junction center and open 24 hours, our team helps you find the right equipment fit for your clinical or home-care situation, with fast turnaround and after-sale support.",
+    iconName: "Wrench",
+    headOfDepartment: "DOC Healthcare Equipment & Consumables Team",
+    contactEmergency: "020 537 9858 / 053 536 6177",
+    servicesOffered: [
+      "Diathermy Machines — Hire or Buy",
+      "Ultrasound Machines — Hire or Buy",
+      "ECG Machines — Hire or Buy",
+      "Suction Machines — Hire or Buy",
+      "CTG Machines — Hire or Buy",
+      "Patient Monitors — Hire or Buy",
+      "Blood Pressure Monitors — Hire or Buy",
+      "Glucometers — Hire or Buy",
+      "Examination Beds & Ward Screens — Hire or Buy",
+      "All Medical Consumables"
+    ]
+  },
+  {
+    id: "gynaecology",
+    name: "Gynaecology Clinic (Fibroid & Fertility Specialist Center)",
+    shortDescription: "Dedicated fibroid and fertility specialist care spanning preconception through menopausal wellness.",
+    description: "Our Gynaecology Clinic is a dedicated Fibroid & Fertility Specialist Center at Teshie Roman Junction / Teshie 1st Junction, open 24 hours, every day including holidays. From preconception planning through labour, delivery, and postnatal recovery, our specialists provide compassionate, comprehensive women's health care across every life stage.",
+    iconName: "Venus",
+    headOfDepartment: "DOC Healthcare Gynaecology & Fertility Specialist Team",
+    contactEmergency: "059 887 1990",
+    servicesOffered: [
+      "Preconception Care",
+      "Antenatal Care",
+      "Labour & Delivery",
+      "Postnatal Care",
+      "Family Planning & Contraception",
+      "Menopausal Care",
+      "Gynaecology Infections",
+      "Paediatric Gynaecology",
+      "Adolescent Gynaecology",
+      "Uro-Gynaecology",
+      "Cosmetic Gynaecology"
+    ]
   }
 ];
 

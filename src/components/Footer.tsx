@@ -193,15 +193,14 @@ export default function Footer({ setCurrentPage }: FooterProps) {
             <span className="text-[10px] bg-red-50 border border-red-200 text-red-650 px-1.5 py-0.5 rounded uppercase font-bold tracking-widest font-mono select-none">
               Teshie &bull; Accra &bull; Ghana
             </span>
-            <span>&bull;</span>
-            <a
-              href="/admin/login"
-              className="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-widest text-slate-400 hover:text-[#D6001C] transition-colors"
-            >
-              <Lock size={10} />
-              Staff Admin
-            </a>
           </div>
+          <a
+            href="/admin/login"
+            className="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-widest text-slate-400 hover:text-[#D6001C] transition-colors shrink-0"
+          >
+            <Lock size={10} />
+            Staff Admin
+          </a>
         </div>
       </div>
 

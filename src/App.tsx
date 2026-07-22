@@ -15,6 +15,7 @@ import EmergencyView from './components/EmergencyView';
 import ContactView from './components/ContactView';
 import PortalView from './components/PortalView';
 import BlogView from './components/BlogView';
+import CareersView from './components/CareersView';
 import WhatsAppChat from './components/WhatsAppChat';
 import { Page } from './types';
 import { motion, AnimatePresence } from 'motion/react';
@@ -60,12 +61,7 @@ export default function App() {
           />
         );
       case 'doctors':
-        return (
-          <DoctorsView 
-            setCurrentPage={setCurrentPage} 
-            setSelectedDoctorId={setSelectedDoctorId} 
-          />
-        );
+        return <DoctorsView setCurrentPage={setCurrentPage} />;
       case 'booking':
         return (
           <BookingView 
@@ -84,6 +80,8 @@ export default function App() {
         return <PortalView />;
       case 'blog':
         return <BlogView setCurrentPage={setCurrentPage} />;
+      case 'careers':
+        return <CareersView />;
       default:
         return <HomeView setCurrentPage={setCurrentPage} />;
     }

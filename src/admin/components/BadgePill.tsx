@@ -19,6 +19,8 @@ const variants: Record<string, string> = {
   patient_records_manager: 'bg-teal-100 text-teal-700 border-teal-200',
   front_desk_officer: 'bg-orange-100 text-orange-700 border-orange-200',
   read_only_auditor: 'bg-gray-100 text-gray-600 border-gray-200',
+  dispatched: 'bg-blue-100 text-blue-700 border-blue-200',
+  en_route: 'bg-indigo-100 text-indigo-700 border-indigo-200',
 };
 
 const labels: Record<string, string> = {
@@ -42,6 +44,8 @@ const labels: Record<string, string> = {
   patient_records_manager: 'Records Manager',
   front_desk_officer: 'Front Desk',
   read_only_auditor: 'Auditor',
+  dispatched: 'Dispatched',
+  en_route: 'En Route',
 };
 
 interface BadgePillProps {

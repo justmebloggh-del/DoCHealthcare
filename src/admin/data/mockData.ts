@@ -54,18 +54,6 @@ export const recentActivity = [
   { id: 6, type: 'system', message: 'System backup completed successfully', time: '3 hrs ago' },
 ];
 
-// ─── Staff ───────────────────────────────────────────────────────────────────
-export const mockStaff = [
-  { id: 'STF-001', name: 'Dr. Kwame Asante', role: 'Cardiologist', department: 'Cardiology', status: 'active', phone: '+233 24 111 2233', email: 'k.asante@dochealthcare.com', joinDate: '2021-03-15' },
-  { id: 'STF-002', name: 'Dr. Abena Mensah', role: 'OB/GYN', department: 'Maternity', status: 'active', phone: '+233 24 222 3344', email: 'a.mensah@dochealthcare.com', joinDate: '2020-07-01' },
-  { id: 'STF-003', name: 'Nurse Efua Darko', role: 'Head Nurse', department: 'OPD', status: 'active', phone: '+233 24 333 4455', email: 'e.darko@dochealthcare.com', joinDate: '2019-11-20' },
-  { id: 'STF-004', name: 'Dr. Kofi Boateng', role: 'Pathologist', department: 'Laboratory', status: 'active', phone: '+233 24 444 5566', email: 'k.boateng@dochealthcare.com', joinDate: '2022-01-10' },
-  { id: 'STF-005', name: 'Dr. Ama Owusu', role: 'General Practitioner', department: 'OPD', status: 'on_leave', phone: '+233 24 555 6677', email: 'a.owusu@dochealthcare.com', joinDate: '2020-09-05' },
-  { id: 'STF-006', name: 'Nurse Yaa Amoah', role: 'ICU Nurse', department: 'ICU', status: 'active', phone: '+233 24 666 7788', email: 'y.amoah@dochealthcare.com', joinDate: '2021-06-12' },
-  { id: 'STF-007', name: 'Dr. Isaac Tetteh', role: 'Emergency Physician', department: 'Emergency', status: 'active', phone: '+233 24 777 8899', email: 'i.tetteh@dochealthcare.com', joinDate: '2023-02-28' },
-  { id: 'STF-008', name: 'Nurse Akosua Frimpong', role: 'Pediatric Nurse', department: 'Maternity', status: 'inactive', phone: '+233 24 888 9900', email: 'a.frimpong@dochealthcare.com', joinDate: '2018-05-14' },
-];
-
 // ─── Patients ─────────────────────────────────────────────────────────────────
 export const mockPatients = [
   { id: 'PAT-1001', name: 'Emmanuel Boateng', dob: '1985-04-12', phone: '+233 24 712 3456', email: 'e.boateng@email.com', lastVisit: '2026-06-12', status: 'active', balance: 0 },
@@ -109,27 +97,6 @@ export const mockNewsArticles = [
   { id: 'ART-004', title: 'New Laboratory Services: Full Blood Panel Now Available', category: 'Clinic Updates', author: 'Dr. Kofi Boateng', status: 'draft', publishDate: null, views: 0 },
   { id: 'ART-005', title: 'Antenatal Care: What Every Mother Should Know', category: 'Health Education', author: 'Dr. Abena Mensah', status: 'published', publishDate: '2026-05-28', views: 678 },
   { id: 'ART-006', title: 'Recognizing Malaria Symptoms Early', category: 'Health Education', author: 'Dr. Isaac Tetteh', status: 'published', publishDate: '2026-05-15', views: 891 },
-];
-
-// ─── Admin Users ──────────────────────────────────────────────────────────────
-export const mockAdminUsers = [
-  { id: 'USR-001', name: 'Dr. Samuel Ofori', email: 'admin@dochealthcare.com', role: 'super_admin', status: 'active', lastLogin: '2026-06-16T08:12:00', createdAt: '2020-01-10' },
-  { id: 'USR-002', name: 'Abena Mensah', email: 'content@dochealthcare.com', role: 'content_manager', status: 'active', lastLogin: '2026-06-15T14:30:00', createdAt: '2022-03-20' },
-  { id: 'USR-003', name: 'Kofi Records', email: 'records@dochealthcare.com', role: 'patient_records_manager', status: 'active', lastLogin: '2026-06-16T07:55:00', createdAt: '2023-06-01' },
-  { id: 'USR-004', name: 'Yaa Frontdesk', email: 'frontdesk@dochealthcare.com', role: 'front_desk_officer', status: 'active', lastLogin: '2026-06-15T09:10:00', createdAt: '2024-01-15' },
-  { id: 'USR-005', name: 'Isaac Auditor', email: 'audit@dochealthcare.com', role: 'read_only_auditor', status: 'suspended', lastLogin: '2026-05-20T11:22:00', createdAt: '2023-11-01' },
-];
-
-// ─── Audit Logs ───────────────────────────────────────────────────────────────
-export const mockAuditLogs = [
-  { id: 'LOG-001', user: 'admin@dochealthcare.com', action: 'UPDATE', resource: 'profiles', detail: 'Changed role for USR-003', ip: '197.186.40.12', timestamp: '2026-06-16T08:15:23' },
-  { id: 'LOG-002', user: 'records@dochealthcare.com', action: 'CREATE', resource: 'patients', detail: 'New patient record PAT-1008 created', ip: '197.186.40.15', timestamp: '2026-06-16T07:58:44' },
-  { id: 'LOG-003', user: 'content@dochealthcare.com', action: 'PUBLISH', resource: 'news_articles', detail: 'Published article ART-001', ip: '197.186.40.18', timestamp: '2026-06-16T07:30:11' },
-  { id: 'LOG-004', user: 'frontdesk@dochealthcare.com', action: 'APPROVE', resource: 'pre_registrations', detail: 'Approved PRE-002', ip: '197.186.40.20', timestamp: '2026-06-15T16:44:07' },
-  { id: 'LOG-005', user: 'admin@dochealthcare.com', action: 'DELETE', resource: 'news_articles', detail: 'Draft article deleted', ip: '197.186.40.12', timestamp: '2026-06-15T14:22:55' },
-  { id: 'LOG-006', user: 'records@dochealthcare.com', action: 'VIEW', resource: 'patient_documents', detail: 'Accessed lab report for PAT-1001', ip: '197.186.40.15', timestamp: '2026-06-15T13:10:33' },
-  { id: 'LOG-007', user: 'admin@dochealthcare.com', action: 'SUSPEND', resource: 'profiles', detail: 'Suspended user USR-005', ip: '197.186.40.12', timestamp: '2026-06-15T11:05:19' },
-  { id: 'LOG-008', user: 'content@dochealthcare.com', action: 'CREATE', resource: 'news_articles', detail: 'Draft created: Free Diabetes Screening Camp', ip: '197.186.40.18', timestamp: '2026-06-14T15:38:52' },
 ];
 
 // ─── Contact Messages ─────────────────────────────────────────────────────────

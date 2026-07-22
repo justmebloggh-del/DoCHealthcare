@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { LogIn, Shield, Eye, EyeOff, Activity, Users, Newspaper, ClipboardList } from 'lucide-react';
 import { useAuth } from '../lib/AuthProvider';
 
@@ -56,13 +56,13 @@ export default function AdminLogin({ onDemoSuccess }: AdminLoginProps) {
         </div>
 
         {/* Logo */}
-        <div className="relative z-10 flex items-center gap-3">
+        <Link to="/" title="Go to homepage" className="relative z-10 flex items-center gap-3 hover:opacity-80 transition-opacity">
           <img src="/images/doc-logo.png" alt="DOC Healthcare" className="w-10 h-10 object-contain" />
           <div>
             <p className="text-white font-bold text-sm leading-none">DOC Healthcare</p>
             <p className="text-gray-400 text-[11px] tracking-widest uppercase mt-0.5">Admin Portal</p>
           </div>
-        </div>
+        </Link>
 
         {/* Main copy */}
         <div className="relative z-10 space-y-6">
@@ -104,10 +104,10 @@ export default function AdminLogin({ onDemoSuccess }: AdminLoginProps) {
       <div className="w-full lg:w-1/2 flex items-center justify-center p-6">
         <div className="w-full max-w-sm space-y-6">
           {/* Mobile logo */}
-          <div className="lg:hidden flex items-center gap-2 mb-4">
+          <Link to="/" title="Go to homepage" className="lg:hidden flex items-center gap-2 mb-4 hover:opacity-80 transition-opacity">
             <img src="/images/doc-logo.png" alt="DOC Healthcare" className="w-8 h-8 object-contain" />
             <span className="font-bold text-gray-900 text-sm">DOC Healthcare Admin</span>
-          </div>
+          </Link>
 
           <div>
             <h2 className="text-2xl font-bold text-gray-900">Sign in to your account</h2>

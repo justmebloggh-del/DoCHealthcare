@@ -1,11 +1,12 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
 import type { Session } from '@supabase/supabase-js';
 import { supabase } from './supabaseClient';
-import type { Profile } from '../types';
+import type { Profile, StaffProfile } from '../types';
 
 interface AuthContextValue {
   session: Session | null;
   profile: Profile | null;
+  staffProfile: StaffProfile | null;
   loading: boolean;
   signIn: (email: string, password: string) => Promise<{ error: string | null }>;
   signUp: (email: string, password: string, fullName: string) => Promise<{ error: string | null }>;
@@ -17,11 +18,16 @@ const AuthContext = createContext<AuthContextValue | undefined>(undefined);
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [session, setSession] = useState<Session | null>(null);
   const [profile, setProfile] = useState<Profile | null>(null);
+  const [staffProfile, setStaffProfile] = useState<StaffProfile | null>(null);
   const [loading, setLoading] = useState(true);
 
   async function loadProfile(userId: string) {
-    const { data } = await supabase.from('profiles').select('*').eq('id', userId).single();
-    setProfile(data ?? null);
+    const [{ data: profileData }, { data: staffData }] = await Promise.all([
+      supabase.from('profiles').select('*').eq('id', userId).single(),
+      supabase.from('staff_profiles').select('*, department:departments(*)').eq('id', userId).maybeSingle(),
+    ]);
+    setProfile(profileData ?? null);
+    setStaffProfile((staffData as unknown as StaffProfile) ?? null);
   }
 
   useEffect(() => {
@@ -40,6 +46,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         loadProfile(newSession.user.id);
       } else {
         setProfile(null);
+        setStaffProfile(null);
       }
     });
 
@@ -65,7 +72,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }
 
   return (
-    <AuthContext.Provider value={{ session, profile, loading, signIn, signUp, signOut }}>
+    <AuthContext.Provider value={{ session, profile, staffProfile, loading, signIn, signUp, signOut }}>
       {children}
     </AuthContext.Provider>
   );

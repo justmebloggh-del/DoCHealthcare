@@ -1,6 +1,0 @@
-{
-  "name": "DOC HEALTHCARE",
-  "description": "Now featuring DOC Healthcare's specialized hormonal tests, 6-week intensive OB/GYN scanning training, cardiac rhythm Holter monitoring, 24h mini-clinic rapid labs, cervical screenings, and doorstep pharmacy delivery services.",
-  "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
-}

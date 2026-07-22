@@ -22,7 +22,7 @@ export default function AdminApp() {
               <AdminDashboard demoMode onDemoSignOut={() => setDemoLoggedIn(false)} />
             ) : (
               <RequireRole
-                roles={['super_admin', 'content_manager', 'patient_records_manager']}
+                roles={['super_admin', 'content_manager', 'patient_records_manager', 'front_desk_officer', 'read_only_auditor']}
                 redirectTo="/admin/login"
               >
                 <AdminDashboard />

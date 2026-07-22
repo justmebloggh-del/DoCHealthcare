@@ -1,21 +1,63 @@
-import { useState } from 'react';
-import { MessageSquare, Mail, Reply, Eye, Trash2, Phone } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { MessageSquare, Mail, Reply, Eye, Trash2, Phone, X } from 'lucide-react';
 import PageHeader from '../../components/PageHeader';
 import BadgePill from '../../components/BadgePill';
 import SearchBar from '../../components/SearchBar';
-import { mockMessages } from '../../data/mockData';
+import { supabase } from '../../../lib/supabaseClient';
+import type { EnquiryRow } from '../../../types';
 
 const tabs = ['Contact Messages', 'Email Notifications', 'Newsletter'];
 
 export default function Communications() {
   const [activeTab, setActiveTab] = useState('Contact Messages');
   const [search, setSearch] = useState('');
+  const [messages, setMessages] = useState<EnquiryRow[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState<string | null>(null);
+  const [viewing, setViewing] = useState<EnquiryRow | null>(null);
 
-  const filteredMessages = mockMessages.filter(m =>
+  async function loadMessages() {
+    setLoading(true);
+    setLoadError(null);
+    const { data, error } = await supabase.from('enquiries').select('*').order('created_at', { ascending: false });
+    if (error) setLoadError(error.message);
+    else setMessages(data as EnquiryRow[]);
+    setLoading(false);
+  }
+
+  useEffect(() => {
+    loadMessages();
+  }, []);
+
+  const filteredMessages = messages.filter(m =>
     m.name.toLowerCase().includes(search.toLowerCase()) || m.subject.toLowerCase().includes(search.toLowerCase())
   );
 
-  const unreadCount = mockMessages.filter(m => m.status === 'unread').length;
+  const unreadCount = messages.filter(m => m.status === 'unread').length;
+
+  async function updateStatus(msg: EnquiryRow, status: EnquiryRow['status']) {
+    const { error } = await supabase.from('enquiries').update({ status }).eq('id', msg.id);
+    if (error) {
+      alert(`Could not update message: ${error.message}`);
+      return;
+    }
+    loadMessages();
+  }
+
+  function openMessage(msg: EnquiryRow) {
+    setViewing(msg);
+    if (msg.status === 'unread') updateStatus(msg, 'read');
+  }
+
+  async function deleteMessage(msg: EnquiryRow) {
+    if (!confirm(`Delete the message from ${msg.name}?`)) return;
+    const { error } = await supabase.from('enquiries').delete().eq('id', msg.id);
+    if (error) {
+      alert(`Could not delete message: ${error.message}`);
+      return;
+    }
+    loadMessages();
+  }
 
   return (
     <div className="max-w-[1100px]">
@@ -45,6 +87,12 @@ export default function Communications() {
 
       {activeTab === 'Contact Messages' && (
         <>
+          {loadError && (
+            <div className="mb-4 text-sm text-red-700 bg-red-50 border border-red-200 rounded-lg px-4 py-3">
+              Failed to load messages: {loadError}
+            </div>
+          )}
+
           <div className="mb-4">
             <SearchBar value={search} onChange={setSearch} placeholder="Search sender or subject…" className="w-72" />
           </div>
@@ -71,15 +119,15 @@ export default function Communications() {
                     </div>
                   </div>
                   <div className="flex flex-col items-end gap-2 shrink-0">
-                    <span className="text-[10px] text-gray-400">{new Date(msg.receivedAt).toLocaleDateString('en-GH', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' })}</span>
+                    <span className="text-[10px] text-gray-400">{new Date(msg.created_at).toLocaleDateString('en-GH', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' })}</span>
                     <div className="flex gap-1">
-                      <button className="w-8 h-8 flex items-center justify-center rounded-lg text-gray-400 hover:text-blue-600 hover:bg-blue-50 transition-colors" title="View">
+                      <button onClick={() => openMessage(msg)} className="w-8 h-8 flex items-center justify-center rounded-lg text-gray-400 hover:text-blue-600 hover:bg-blue-50 transition-colors" title="View">
                         <Eye size={15} />
                       </button>
-                      <button className="w-8 h-8 flex items-center justify-center rounded-lg text-gray-400 hover:text-[#D6001C] hover:bg-red-50 transition-colors" title="Reply">
+                      <button onClick={() => updateStatus(msg, 'replied')} className="w-8 h-8 flex items-center justify-center rounded-lg text-gray-400 hover:text-[#D6001C] hover:bg-red-50 transition-colors" title="Mark as replied">
                         <Reply size={15} />
                       </button>
-                      <button className="w-8 h-8 flex items-center justify-center rounded-lg text-gray-400 hover:text-red-600 hover:bg-red-50 transition-colors" title="Delete">
+                      <button onClick={() => deleteMessage(msg)} className="w-8 h-8 flex items-center justify-center rounded-lg text-gray-400 hover:text-red-600 hover:bg-red-50 transition-colors" title="Delete">
                         <Trash2 size={15} />
                       </button>
                     </div>
@@ -88,7 +136,7 @@ export default function Communications() {
               </div>
             ))}
 
-            {filteredMessages.length === 0 && (
+            {!loading && filteredMessages.length === 0 && (
               <div className="bg-white border border-gray-200 rounded-xl py-12 text-center">
                 <MessageSquare size={32} className="text-gray-300 mx-auto mb-3" />
                 <p className="text-sm text-gray-500">No messages found</p>
@@ -136,6 +184,35 @@ export default function Communications() {
           <button className="text-sm text-[#D6001C] font-semibold border border-[#D6001C]/30 px-5 py-2.5 rounded-xl hover:bg-red-50 transition-colors">
             Configure Integration
           </button>
+        </div>
+      )}
+
+      {/* View message modal */}
+      {viewing && (
+        <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50 p-4">
+          <div className="bg-white rounded-2xl shadow-xl w-full max-w-lg">
+            <div className="flex items-center justify-between px-6 py-4 border-b border-gray-100">
+              <div>
+                <h3 className="text-base font-bold text-gray-900">{viewing.subject}</h3>
+                <p className="text-xs text-gray-400 mt-0.5">{viewing.name} &bull; {new Date(viewing.created_at).toLocaleString()}</p>
+              </div>
+              <button onClick={() => setViewing(null)} className="text-gray-400 hover:text-gray-600"><X size={18} /></button>
+            </div>
+            <div className="p-6 space-y-4">
+              <div className="flex items-center gap-4 text-xs text-gray-500">
+                {viewing.email && <span className="flex items-center gap-1"><Mail size={12} />{viewing.email}</span>}
+                {viewing.phone && <span className="flex items-center gap-1"><Phone size={12} />{viewing.phone}</span>}
+              </div>
+              <p className="text-sm text-gray-700 whitespace-pre-line leading-relaxed">{viewing.message}</p>
+              <div className="flex justify-end gap-2 pt-2">
+                {viewing.email && (
+                  <a href={`mailto:${viewing.email}`} className="px-4 py-2.5 text-sm font-bold text-white bg-[#D6001C] hover:bg-[#b91c1c] rounded-xl transition-colors">
+                    Reply by Email
+                  </a>
+                )}
+              </div>
+            </div>
+          </div>
         </div>
       )}
     </div>

@@ -67,27 +67,21 @@ export default function AboutView() {
     return "";
   };
 
-  const leadershipTeam = [
+  const inspirationalNotes = [
     {
-      name: "Dr. Florence Tandoh",
-      role: "Lead Clinical Pathologist & Screenings Director",
-      qualification: "MBChB, PhD in Pathology & Gyne-oncology (University of Ghana)",
-      bio: "Dr. Florence Tandoh is a passionate advocate for preventive medicine and early detection in Ghana. She oversees our comprehensive hormonal diagnostic panels and heads the low-cost cervical cancer HPV DNA and Pap smear operations.",
-      image: "pathology_director"
+      icon: Heart,
+      title: "Compassion In Every Visit",
+      quote: "Healthcare is more than treatment — it's showing up for someone on their hardest day, with warmth, patience, and dignity."
     },
     {
-      name: "Prof. Kenneth Addo",
-      role: "Clinical Scan Academy Dir. & Lead OB/GYN Educator",
-      qualification: "MBChB (KNUST), FGCPS Obstetric Ultrasonography Master Trainer",
-      bio: "Prof. Kenneth Addo is the pioneer of our intensive 6-week hands-on basic OB/GYN scan academy. He is highly passionate about equipping nurses, midwives, and recent graduates with critical live-saving prenatal imaging skills.",
-      image: "academy_director"
+      icon: ShieldCheck,
+      title: "Trust, Earned Daily",
+      quote: "Every diagnosis, every scan, every prescription carries our promise: accuracy you can rely on, care you can trust."
     },
     {
-      name: "Dr. Fred Apaloo",
-      role: "Chief Cardiologist & Rhythm Diagnostics Officer",
-      qualification: "MD, Senior Cardiological Rhythm Specialist",
-      bio: "Dr. Fred Apaloo brings 14 years of cardiovascular experience to DOC Healthcare. He guides our ambulatory ECG unit, organizing lightweight, cordless 7-day wearable Holter fittings for accurate arrhythmia detection.",
-      image: "cardio_director"
+      icon: Award,
+      title: "Prevention Is The Best Medicine",
+      quote: "The strongest cure is the illness that never takes hold. We invest in early screenings so tomorrow stays healthy."
     }
   ];
 
@@ -405,91 +399,86 @@ export default function AboutView() {
       </section>
 
       {/* 3. Hospital History Timeline */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" id="about-history">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
-          
-          <div className="lg:col-span-4 space-y-4">
-            <span className="text-xs font-extrabold text-emerald-600 dark:text-emerald-400 uppercase tracking-widest bg-emerald-50 dark:bg-emerald-950/40 px-3 py-1 rounded-full">
-              Our Journey
-            </span>
-            <h3 className="text-2xl md:text-3xl font-extrabold text-slate-955 dark:text-white tracking-tight">
-              Development &amp; Milestones
-            </h3>
-            <p className="text-xs text-slate-605 dark:text-slate-400 leading-normal">
-              DOC Healthcare grew from its original local mini-clinic focus into Teshie's premier diagnostic path labs and ob/gyn imaging training center.
-            </p>
-          </div>
+      <section className="bg-[#FFD700] py-16" id="about-history">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
 
-          <div className="lg:col-span-8 relative pl-4 border-l-2 border-emerald-100 dark:border-slate-800 space-y-10">
-            {milestones.map((ms, idx) => (
-              <div key={idx} className="relative group">
-                {/* Node circle overlay indicator */}
-                <span className="absolute -left-[25px] top-1.5 w-4 h-4 rounded-full bg-white dark:bg-slate-900 border-2 border-emerald-500 group-hover:bg-emerald-500 transition-colors"></span>
-                
-                <span className="text-sm font-extrabold font-mono text-emerald-600 dark:text-emerald-450 block">
-                  {ms.year}
-                </span>
-                
-                <h4 className="text-base font-extrabold text-slate-905 dark:text-white mt-1">
-                  {ms.title}
-                </h4>
-                
-                <p className="text-xs text-slate-605 dark:text-slate-400 mt-1 max-w-xl animate-fade-in">
-                  {ms.desc}
-                </p>
-              </div>
-            ))}
-          </div>
+            <div className="lg:col-span-4 space-y-4">
+              <span className="text-xs font-extrabold text-slate-900 uppercase tracking-widest bg-[#FFD700] px-3 py-1 rounded-full">
+                Our Journey
+              </span>
+              <h3 className="text-3xl md:text-4xl font-extrabold text-slate-950 tracking-tight">
+                Development &amp; Milestones
+              </h3>
+              <p className="text-sm md:text-base text-slate-800 leading-relaxed font-medium">
+                DOC Healthcare grew from its original local mini-clinic focus into Teshie's premier diagnostic path labs and ob/gyn imaging training center.
+              </p>
+            </div>
 
+            <div className="lg:col-span-8 relative pl-4 border-l-2 border-slate-900/20 space-y-10">
+              {milestones.map((ms, idx) => (
+                <div key={idx} className="relative group">
+                  {/* Node circle overlay indicator */}
+                  <span className="absolute -left-[25px] top-1.5 w-4 h-4 rounded-full bg-[#FFD700] border-2 border-slate-900 group-hover:bg-slate-900 transition-colors"></span>
+
+                  <span className="text-base font-extrabold font-mono text-emerald-800 block">
+                    {ms.year}
+                  </span>
+
+                  <h4 className="text-lg font-extrabold text-slate-950 mt-1">
+                    {ms.title}
+                  </h4>
+
+                  <p className="text-sm text-slate-800 mt-1 max-w-xl leading-relaxed font-medium animate-fade-in">
+                    {ms.desc}
+                  </p>
+                </div>
+              ))}
+            </div>
+
+          </div>
         </div>
       </section>
 
-      {/* 4. Leadership Team Section */}
-      <section className="bg-slate-50 dark:bg-slate-950 py-16" id="about-leadership">
+      {/* 4. Inspirational Notes Section */}
+      <section className="bg-slate-50 dark:bg-slate-950 py-16" id="about-inspiration">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          
+
           <div className="text-center max-w-2xl mx-auto space-y-2 mb-16">
             <span className="text-xs font-extrabold text-emerald-600 dark:text-emerald-400 uppercase tracking-widest bg-emerald-50 dark:bg-emerald-950/40 px-3 py-1 rounded-full">
-              Advisors &amp; Chiefs
+              Our Philosophy
             </span>
-            <h3 className="text-2xl md:text-3xl font-extrabold text-slate-955 dark:text-white">Our Executive Leadership</h3>
-            <p className="text-xs text-slate-605 dark:text-slate-400 font-medium">Experienced healthcare professionals leading diagnostics, scan education, and patient welfare systems.</p>
+            <h3 className="text-2xl md:text-3xl font-extrabold text-slate-955 dark:text-white">Care That Goes Beyond Medicine</h3>
+            <p className="text-xs text-slate-605 dark:text-slate-400 font-medium">The values that guide every diagnosis, every consultation, and every patient we serve.</p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {leadershipTeam.map((leader, index) => (
-              <div 
-                key={index}
-                className="bg-white dark:bg-slate-900 rounded-2.5xl overflow-hidden border border-slate-100 dark:border-slate-800 shadow-sm hover:shadow-md transition-shadow"
-              >
-                {/* Top Banner Accent */}
-                <div className="h-3 bg-gradient-to-r from-emerald-500 to-teal-605"></div>
-                
-                <div className="p-6 space-y-4">
-                  {/* Avatar box */}
-                  <div className="flex items-center gap-3">
-                    <div className="w-12 h-12 rounded-full bg-gradient-to-tr from-emerald-50 to-emerald-100 dark:from-emerald-950 dark:to-teal-955 text-emerald-700 dark:text-emerald-305 flex items-center justify-center font-black text-sm">
-                      {leader.name.split(' ')[1] ? leader.name.split(' ')[1][0] : 'L'}
-                    </div>
-                    <div>
-                      <h4 className="text-sm font-extrabold text-slate-905 dark:text-white">{leader.name}</h4>
-                      <p className="text-[10px] text-emerald-600 dark:text-emerald-400 font-bold uppercase tracking-widest leading-none mt-0.5">{leader.role}</p>
-                    </div>
-                  </div>
+            {inspirationalNotes.map((note, index) => {
+              const NoteIcon = note.icon;
+              return (
+                <div
+                  key={index}
+                  className="bg-white dark:bg-slate-900 rounded-2.5xl overflow-hidden border border-slate-100 dark:border-slate-800 shadow-sm hover:shadow-md transition-shadow"
+                >
+                  {/* Top Banner Accent */}
+                  <div className="h-3 bg-gradient-to-r from-emerald-500 to-teal-605"></div>
 
-                  <div className="space-y-1 text-xs">
-                    <span className="text-slate-400 font-extrabold text-[9px] block uppercase tracking-wider">Academic Qualifications</span>
-                    <p className="font-semibold text-slate-705 dark:text-slate-350 leading-snug">
-                      {leader.qualification}
+                  <div className="p-6 space-y-4">
+                    <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-emerald-50 to-emerald-100 dark:from-emerald-950 dark:to-teal-955 text-emerald-700 dark:text-emerald-305 flex items-center justify-center">
+                      <NoteIcon className="w-5 h-5" />
+                    </div>
+
+                    <h4 className="text-sm font-extrabold text-slate-905 dark:text-white uppercase tracking-wide">
+                      {note.title}
+                    </h4>
+
+                    <p className="text-xs text-amber-500 dark:text-amber-400 leading-relaxed italic">
+                      "{note.quote}"
                     </p>
                   </div>
-
-                  <p className="text-xs text-amber-500 dark:text-amber-400 leading-relaxed pt-2 border-t border-slate-100 dark:border-slate-805">
-                    {leader.bio}
-                  </p>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
 
         </div>

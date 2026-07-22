@@ -1,21 +1,13 @@
 import React, { useState } from 'react';
-import { Page, AmbulanceRequestInput, AmbulanceRequest } from '../types';
+import { Page, AmbulanceRequest } from '../types';
 import { HOSPITAL_INFO } from '../data';
-import { 
-  Phone, 
-  MapPin, 
-  AlertTriangle, 
-  CheckCircle, 
-  Activity, 
-  Heart, 
-  AlertOctagon, 
-  HelpCircle, 
-  Clock, 
-  Clock3, 
-  Navigation,
-  Compass,
-  FileText,
-  Shield,
+import { submitAmbulanceRequest } from '../lib/publicForms';
+import {
+  Phone,
+  AlertTriangle,
+  Activity,
+  Heart,
+  AlertOctagon,
   LifeBuoy
 } from 'lucide-react';
 
@@ -37,6 +29,7 @@ export default function EmergencyView({ setCurrentPage }: EmergencyViewProps) {
   const [errors, setErrors] = useState<{ [key: string]: string }>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [dispatchedTicket, setDispatchedTicket] = useState<AmbulanceRequest | null>(null);
+  const [submitError, setSubmitError] = useState<string | null>(null);
 
   const emergencyGuidelines = [
     {
@@ -101,36 +94,49 @@ export default function EmergencyView({ setCurrentPage }: EmergencyViewProps) {
     return Object.keys(tempErrors).length === 0;
   };
 
-  const handleAmbulanceSubmit = (e: React.FormEvent) => {
+  const handleAmbulanceSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!validateAmbulanceForm()) return;
 
     setIsSubmitting(true);
+    setSubmitError(null);
 
-    setTimeout(() => {
-      const request: AmbulanceRequest = {
-        id: `DIS-999-${Math.floor(1000 + Math.random() * 9000)}`,
-        fullName,
-        phone,
-        location: locationRegion,
-        landmark,
-        emergencyType,
-        notes,
-        requestedAt: new Date().toLocaleTimeString(),
-        status: 'Dispatched'
-      };
+    const error = await submitAmbulanceRequest({
+      fullName,
+      phone,
+      location: locationRegion,
+      landmark,
+      emergencyType,
+      notes,
+    });
 
-      setDispatchedTicket(request);
-      setIsSubmitting(false);
+    setIsSubmitting(false);
+    if (error) {
+      setSubmitError(error);
+      return;
+    }
 
-      // Reset
-      setFullName('');
-      setPhone('');
-      setLocationRegion('');
-      setLandmark('');
-      setEmergencyType('');
-      setNotes('');
-    }, 1500);
+    const request: AmbulanceRequest = {
+      id: `DIS-999-${Math.floor(1000 + Math.random() * 9000)}`,
+      fullName,
+      phone,
+      location: locationRegion,
+      landmark,
+      emergencyType,
+      notes,
+      requestedAt: new Date().toLocaleTimeString(),
+      status: 'Pending'
+    };
+
+    setDispatchedTicket(request);
+
+    // Reset
+    setFullName('');
+    setPhone('');
+    setLocationRegion('');
+    setLandmark('');
+    setEmergencyType('');
+    setNotes('');
   };
 
   return (
@@ -319,6 +325,12 @@ export default function EmergencyView({ setCurrentPage }: EmergencyViewProps) {
                 ></textarea>
               </div>
 
+              {submitError && (
+                <p className="text-xs text-rose-600 font-bold bg-rose-50 border border-rose-100 rounded-xl px-3.5 py-2.5 flex items-center gap-1.5">
+                  <AlertTriangle size={12} /> {submitError}
+                </p>
+              )}
+
               {/* Submit Dispatch */}
               <button
                 id="submit-ambulance-form"
@@ -326,68 +338,50 @@ export default function EmergencyView({ setCurrentPage }: EmergencyViewProps) {
                 disabled={isSubmitting}
                 className="w-full py-4 bg-rose-600 hover:bg-rose-750 text-white font-bold text-xs uppercase tracking-wider rounded-xl shadow-md cursor-pointer disabled:opacity-60 disabled:cursor-wait"
               >
-                {isSubmitting ? "Dispatching Ambulance Squad..." : "Dispatch Ambulance Instantly"}
+                {isSubmitting ? "Logging Request..." : "Log Ambulance Request"}
               </button>
 
             </form>
           ) : (
-            /* Live Simulated Ambulance dispatch ticket overlay */
-            <div className="space-y-6 text-slate-800 dark:text-white" id="ambulance-simulated-ticket">
-              
+            /* Request-logged confirmation — deliberately does NOT claim a real-time
+               dispatch, GPS tracking, or assigned paramedic: this only guarantees the
+               request reached the front desk queue, not that anyone has actioned it
+               yet. The hotline call is the only channel with a guaranteed live human. */
+            <div className="space-y-6 text-slate-800 dark:text-white" id="ambulance-request-logged">
+
               {/* Alert header details */}
-              <div className="bg-rose-650 bg-rose-600 border border-rose-500/20 p-5 rounded-2xl text-white flex items-center justify-between gap-4">
+              <div className="bg-rose-600 border border-rose-500/20 p-5 rounded-2xl text-white flex items-center justify-between gap-4">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-xl animate-bounce">
+                  <div className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-xl">
                     🚑
                   </div>
                   <div>
-                    <h4 className="font-extrabold text-sm uppercase tracking-widest leading-none">AMBULANCE EN ROUTE</h4>
-                    <span className="text-[10px] text-rose-100 font-bold font-mono mt-1 block">TICKET ID: {dispatchedTicket.id}</span>
+                    <h4 className="font-extrabold text-sm uppercase tracking-widest leading-none">Request Logged</h4>
+                    <span className="text-[10px] text-rose-100 font-bold font-mono mt-1 block">REF: {dispatchedTicket.id}</span>
                   </div>
                 </div>
-                <div className="h-2 w-2 rounded-full bg-white animate-ping"></div>
               </div>
 
-              {/* Tracking map coordinates mock bar */}
-              <div className="p-4 bg-slate-50 dark:bg-slate-950 rounded-xl border border-slate-200/60 dark:border-slate-805 space-y-3 font-mono text-xs">
-                
-                <div className="flex items-center justify-between font-bold text-[10px] text-slate-400 uppercase tracking-widest pb-2 border-b border-slate-200/50 dark:border-slate-850">
-                  <span className="flex items-center gap-1">
-                    <Compass size={12} className="text-rose-500 animate-spin" />
-                    <span>Real-time GPS Logs</span>
-                  </span>
-                  <span>Branch: Main Campus</span>
+              {/* Call-now priority notice — the request alone is not a dispatch guarantee */}
+              <a
+                href={`tel:${HOSPITAL_INFO.emergencyPhone}`}
+                className="flex items-center justify-between gap-3 p-4 bg-rose-50 dark:bg-rose-950/30 border-2 border-rose-200 dark:border-rose-900 rounded-xl hover:bg-rose-100 dark:hover:bg-rose-950/50 transition-colors"
+              >
+                <div className="flex items-center gap-3">
+                  <Phone size={20} className="text-rose-600 shrink-0" />
+                  <div>
+                    <p className="text-xs font-black text-rose-700 dark:text-rose-300 uppercase tracking-wide">For fastest response, call now</p>
+                    <p className="text-[11px] text-rose-600 dark:text-rose-400">This form logs your request for our team — it does not replace a phone call for urgent cases.</p>
+                  </div>
                 </div>
-
-                <div className="space-y-1 font-bold text-slate-700 dark:text-slate-300">
-                  <p className="flex items-center gap-1.5 text-rose-600 dark:text-rose-400">
-                    <Navigation size={12} className="rotate-45" />
-                    <span>HQ Status: Medic Unit Dispatched (A-01)</span>
-                  </p>
-                  <p className="text-[11px] text-slate-500 flex items-center gap-1">
-                    <Clock3 size={11} />
-                    <span>ESTIMATED ARRIVAL TIME: ~8 - 14 Mins</span>
-                  </p>
-                </div>
-
-                {/* Progress bar simulation */}
-                <div className="w-full bg-slate-200 dark:bg-slate-800 rounded-full h-1.5 overflow-hidden">
-                  <div className="bg-rose-500 h-full w-[40%] animate-pulse"></div>
-                </div>
-
-              </div>
+                <span className="font-mono font-black text-rose-700 dark:text-rose-300 text-sm shrink-0">{HOSPITAL_INFO.emergencyPhone}</span>
+              </a>
 
               {/* Registered details brief card */}
               <div className="p-4 bg-slate-50/50 dark:bg-slate-950/20 border border-slate-100 dark:border-slate-850 rounded-xl text-xs space-y-2">
                 <p><strong>Caller Registered:</strong> {dispatchedTicket.fullName} ({dispatchedTicket.phone})</p>
                 <p><strong>Type of Trauma:</strong> {dispatchedTicket.emergencyType}</p>
                 <p><strong>Clinical Landmarks:</strong> {dispatchedTicket.landmark}, {dispatchedTicket.location}</p>
-              </div>
-
-              {/* Driver advisory note */}
-              <div className="p-4 bg-emerald-500/10 rounded-xl text-xs">
-                <span className="font-bold text-emerald-800 dark:text-emerald-350 block mb-1">HQ Advisory Notes</span>
-                Our active paramedic operator has been assigned to contact your telephone <strong>{dispatchedTicket.phone}</strong> for minor turn directions. Keep the phone line clear!
               </div>
 
               <div className="flex gap-2">
@@ -406,8 +400,8 @@ export default function EmergencyView({ setCurrentPage }: EmergencyViewProps) {
 
         {/* Right Instructions Col */}
         <div className="lg:col-span-5 space-y-6">
-          <div className="bg-slate-50 dark:bg-slate-950/70 rounded-3xl p-6 border border-slate-100 dark:border-slate-805 space-y-5">
-            <h3 className="text-base font-bold text-slate-950 dark:text-white uppercase tracking-wider flex items-center gap-1.5 pb-4 border-b border-slate-150 dark:border-slate-805">
+          <div className="bg-slate-50 rounded-3xl p-6 border border-slate-100 space-y-5">
+            <h3 className="text-base font-bold text-slate-950 uppercase tracking-wider flex items-center gap-1.5 pb-4 border-b border-slate-150">
               <LifeBuoy className="text-emerald-600 animate-spin" />
               <span>Patient Layperson Care Steps</span>
             </h3>
@@ -415,11 +409,11 @@ export default function EmergencyView({ setCurrentPage }: EmergencyViewProps) {
             <div className="space-y-6">
               {emergencyGuidelines.map((gl, idx) => (
                 <div key={idx} className="space-y-2 text-xs">
-                  <h4 className="font-extrabold text-slate-800 dark:text-white flex items-center gap-1.5">
+                  <h4 className="font-extrabold text-slate-900 flex items-center gap-1.5">
                     {gl.icon}
                     <span>{gl.title}</span>
                   </h4>
-                  <ul className="list-disc pl-5 space-y-1 text-slate-605 dark:text-slate-400">
+                  <ul className="list-disc pl-5 space-y-1 text-slate-800">
                     {gl.steps.map((st, sidx) => (
                       <li key={sidx} className="leading-relaxed">
                         {st}

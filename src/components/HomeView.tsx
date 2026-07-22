@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Page } from '../types';
-import { HOSPITAL_INFO, DEPARTMENTS, TESTIMONIALS, DOCTORS, BLOG_ARTICLES } from '../data';
+import { HOSPITAL_INFO, DEPARTMENTS, TESTIMONIALS, BLOG_ARTICLES } from '../data';
 import { 
   Heart, 
   Phone, 
@@ -34,8 +34,16 @@ import {
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import QuickHealthTips from './QuickHealthTips';
+import { submitPreRegistration } from '../lib/publicForms';
+import { supabase } from '../lib/supabaseClient';
+import type { TeamMember } from '../types';
 
-const clinicHeroDoctors = '/images/clinic-hero-doctors.jpg';
+function teamPhotoUrl(path: string | null) {
+  if (!path) return null;
+  return supabase.storage.from('team-photos').getPublicUrl(path).data.publicUrl;
+}
+
+const heroPortraitImage = '/images/dr-vance-about.jpg';
 const amaraTestimonialImage = '/images/amara-testimonial.jpg';
 const opdHeroBg = '/images/opd-hero-background.jpg';
 
@@ -45,7 +53,15 @@ interface HomeViewProps {
 
 export default function HomeView({ setCurrentPage }: HomeViewProps) {
   const [nearestRegion, setNearestRegion] = useState<'Teshie Beach Road Campus' | 'Roman Junction OPD Hub'>('Teshie Beach Road Campus');
-  
+
+  // Team preview (top 4 active members)
+  const [teamPreview, setTeamPreview] = useState<TeamMember[]>([]);
+  React.useEffect(() => {
+    supabase.from('team_members').select('*').eq('is_active', true).order('display_order').limit(4).then(({ data, error }) => {
+      if (!error) setTeamPreview(data as unknown as TeamMember[]);
+    });
+  }, []);
+
   // Interactive mini booking form state
   const [bookingForm, setBookingForm] = useState({
     name: '',
@@ -54,6 +70,8 @@ export default function HomeView({ setCurrentPage }: HomeViewProps) {
     date: '',
   });
   const [bookingSuccess, setBookingSuccess] = useState(false);
+  const [bookingSubmitting, setBookingSubmitting] = useState(false);
+  const [bookingError, setBookingError] = useState<string | null>(null);
 
   // Simulated Video Player State for Amara's Video Testimonial
   const [isVideoPlayerOpen, setIsVideoPlayerOpen] = useState(false);
@@ -101,11 +119,28 @@ export default function HomeView({ setCurrentPage }: HomeViewProps) {
     return "";
   };
 
-  const handleMiniBookSubmit = (e: React.FormEvent) => {
+  const handleMiniBookSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!bookingForm.name || !bookingForm.phone || !bookingForm.date) {
       return;
     }
+
+    setBookingSubmitting(true);
+    setBookingError(null);
+
+    const error = await submitPreRegistration({
+      fullName: bookingForm.name,
+      phone: bookingForm.phone,
+      department: bookingForm.department,
+      requestedDate: bookingForm.date,
+    });
+
+    setBookingSubmitting(false);
+    if (error) {
+      setBookingError(error);
+      return;
+    }
+
     setBookingSuccess(true);
   };
 
@@ -285,11 +320,11 @@ export default function HomeView({ setCurrentPage }: HomeViewProps) {
                 
                 {/* Doctor generated photo wrapper */}
                 <div className="relative rounded-2xl overflow-hidden aspect-[4/3] shadow-inner mb-4 bg-slate-950 border border-slate-800">
-                  <img 
-                    src={clinicHeroDoctors} 
-                    alt="DOC Healthcare Trusted Expert Doctors" 
+                  <img
+                    src={heroPortraitImage}
+                    alt="DOC Healthcare doctor consulting warmly with a patient"
                     referrerPolicy="no-referrer"
-                    className="w-full h-full object-cover hover:scale-102 transition-transform duration-700" 
+                    className="w-full h-full object-cover hover:scale-102 transition-transform duration-700"
                   />
                   
                   {/* Floating accreditation badge over photo */}
@@ -351,14 +386,20 @@ export default function HomeView({ setCurrentPage }: HomeViewProps) {
 
       {/* 3. Quick Access Buttons Grid */}
       <section className="py-12 bg-slate-50" id="home-quick-access">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.5 }}
+          className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"
+        >
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-            
+
             {/* Direct Booking */}
             <button
               id="qa-book-btn"
               onClick={() => setCurrentPage('booking')}
-              className="p-5 text-left bg-white hover:bg-rose-50/10 rounded-2xl shadow-sm hover:shadow-md transition-all border border-slate-100 group cursor-pointer"
+              className="p-5 text-left bg-white hover:bg-rose-50/10 rounded-2xl shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all border border-slate-100 group cursor-pointer"
             >
               <div className="w-10 h-10 rounded-xl bg-red-100 text-[#D6001C] flex items-center justify-center mb-4 group-hover:scale-105 transition-transform">
                 <Calendar className="w-5 h-5 animate-pulse" />
@@ -371,7 +412,7 @@ export default function HomeView({ setCurrentPage }: HomeViewProps) {
             <button
               id="qa-doctors-btn"
               onClick={() => setCurrentPage('doctors')}
-              className="p-5 text-left bg-white hover:bg-rose-50/10 rounded-2xl shadow-sm hover:shadow-md transition-all border border-slate-100 group cursor-pointer"
+              className="p-5 text-left bg-white hover:bg-rose-50/10 rounded-2xl shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all border border-slate-100 group cursor-pointer"
             >
               <div className="w-10 h-10 rounded-xl bg-red-105 text-[#D6001C] flex items-center justify-center mb-4 group-hover:scale-105 transition-transform">
                 <Users className="w-5 h-5" />
@@ -384,7 +425,7 @@ export default function HomeView({ setCurrentPage }: HomeViewProps) {
             <button
               id="qa-emergency-btn"
               onClick={() => setCurrentPage('emergency')}
-              className="p-5 text-left bg-white hover:bg-rose-50/10 rounded-2xl shadow-sm hover:shadow-md transition-all border border-slate-100 group cursor-pointer"
+              className="p-5 text-left bg-white hover:bg-rose-50/10 rounded-2xl shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all border border-slate-100 group cursor-pointer"
             >
               <div className="relative w-10 h-10 rounded-xl bg-red-50 text-[#D6001C] flex items-center justify-center mb-4 group-hover:scale-105 transition-transform">
                 <ShieldAlert className="w-5 h-5" />
@@ -398,7 +439,7 @@ export default function HomeView({ setCurrentPage }: HomeViewProps) {
             <button
               id="qa-services-btn"
               onClick={() => setCurrentPage('blog')}
-              className="p-5 text-left bg-white hover:bg-rose-50/10 rounded-2xl shadow-sm hover:shadow-md transition-all border border-slate-100 group cursor-pointer"
+              className="p-5 text-left bg-white hover:bg-rose-50/10 rounded-2xl shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all border border-slate-100 group cursor-pointer"
             >
               <div className="w-10 h-10 rounded-xl bg-red-100 text-[#D6001C] flex items-center justify-center mb-4 group-hover:scale-105 transition-transform">
                 <Hospital className="w-5 h-5" />
@@ -408,7 +449,7 @@ export default function HomeView({ setCurrentPage }: HomeViewProps) {
             </button>
 
           </div>
-        </div>
+        </motion.div>
       </section>
 
       {/* QUICK HEALTH TIPS CAROUSEL */}
@@ -416,8 +457,14 @@ export default function HomeView({ setCurrentPage }: HomeViewProps) {
 
       {/* 4. CLINICAL SERVICES SECTION (GRID 6 CARDS WITH HOVER STATE: RED BORDER + SHADOW LIFT) */}
       <section className="py-20 bg-white" id="hospital-services">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.5 }}
+          className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"
+        >
+
           {/* Header */}
           <div className="text-center max-w-3xl mx-auto space-y-3 mb-16">
             <span className="text-xs font-extrabold text-[#D6001C] uppercase tracking-widest bg-red-50 px-3 py-1 rounded-full border border-red-100">
@@ -487,13 +534,19 @@ export default function HomeView({ setCurrentPage }: HomeViewProps) {
             </button>
           </div>
 
-        </div>
+        </motion.div>
       </section>
 
       {/* 5. DOCTORS PREVIEW SECTION */}
       <section className="py-20 bg-slate-50" id="doctors-preview">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.5 }}
+          className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"
+        >
+
           <div className="flex flex-col md:flex-row justify-between items-center mb-12 gap-4">
             <div className="space-y-2 text-center md:text-left">
               <span className="text-xs font-extrabold text-[#D6001C] uppercase tracking-widest bg-red-50 px-3 py-1 rounded-full">
@@ -513,22 +566,28 @@ export default function HomeView({ setCurrentPage }: HomeViewProps) {
 
           {/* Grid of First 4 Board Doctors */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {DOCTORS.slice(0, 4).map((doc) => (
-              <div 
+            {teamPreview.map((doc) => {
+              const url = teamPhotoUrl(doc.photo_path);
+              return (
+              <div
                 key={doc.id}
                 className="bg-white rounded-2.5xl overflow-hidden border border-slate-100 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all"
               >
                 {/* Visual Avatar container */}
                 <div className="p-6 bg-rose-50/30 flex justify-center border-b border-rose-50/50">
-                  <div className="w-20 h-20 rounded-full bg-red-50 text-[#D6001C] flex items-center justify-center font-black text-xl border-2 border-red-50">
-                    {doc.name.split(' ')[1] ? doc.name.split(' ')[1][0] : 'Dr'}
-                  </div>
+                  {url ? (
+                    <img src={url} alt={doc.full_name} className="w-20 h-20 rounded-full object-cover border-2 border-red-50" />
+                  ) : (
+                    <div className="w-20 h-20 rounded-full bg-red-50 text-[#D6001C] flex items-center justify-center font-black text-xl border-2 border-red-50">
+                      {doc.full_name.split(' ')[1] ? doc.full_name.split(' ')[1][0] : 'Dr'}
+                    </div>
+                  )}
                 </div>
 
                 <div className="p-5 space-y-4 text-center sm:text-left">
                   <div>
                     <span className="text-[9px] uppercase tracking-widest font-black text-[#D6001C]">{doc.specialty}</span>
-                    <h4 className="text-sm font-extrabold text-slate-900 mt-1 leading-snug">{doc.name}</h4>
+                    <h4 className="text-sm font-extrabold text-slate-900 mt-1 leading-snug">{doc.full_name}</h4>
                     <p className="text-[10px] text-slate-500 font-semibold mt-0.5">{doc.qualification}</p>
                   </div>
 
@@ -537,7 +596,7 @@ export default function HomeView({ setCurrentPage }: HomeViewProps) {
                   </p>
 
                   <div className="pt-3 border-t border-slate-50 flex items-center justify-between gap-1.5 text-[10px] text-slate-500">
-                    <span className="font-bold uppercase tracking-wider">Hrs: {doc.availability}</span>
+                    <span className="font-bold uppercase tracking-wider">Hrs: {doc.time_slot}</span>
                     <button
                       onClick={() => setCurrentPage('doctors')}
                       className="px-3 py-1.5 bg-rose-50 text-[#D6001C] hover:bg-[#D6001C] hover:text-white rounded-lg text-[9px] font-black uppercase tracking-wider transition-colors"
@@ -547,15 +606,22 @@ export default function HomeView({ setCurrentPage }: HomeViewProps) {
                   </div>
                 </div>
               </div>
-            ))}
+              );
+            })}
           </div>
 
-        </div>
+        </motion.div>
       </section>
 
       {/* 6. APPOINTMENT CTA SECTION (SPLIT LAYOUT: LEFT TEXT, RIGHT INTERACTIVE MINI SCHEDULE FORM) */}
       <section className="py-20 bg-white border-b border-rose-50" id="appointment-booking-cta">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.5 }}
+          className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"
+        >
           <div className="bg-gradient-to-br from-slate-900 to-slate-950 text-white rounded-3xl p-6 md:p-12 shadow-xl relative overflow-hidden">
             <div className="absolute inset-0 bg-[radial-gradient(#D6001C_1px,transparent_1px)] [background-size:24px_24px] opacity-5"></div>
             
@@ -665,13 +731,20 @@ export default function HomeView({ setCurrentPage }: HomeViewProps) {
                         />
                       </div>
 
+                      {bookingError && (
+                        <p className="text-[11px] text-rose-600 font-bold bg-rose-50 border border-rose-100 rounded-xl px-3 py-2 flex items-center gap-1.5">
+                          <Info size={11} /> {bookingError}
+                        </p>
+                      )}
+
                       {/* Submit */}
                       <button
                         type="submit"
-                        className="w-full py-3 bg-[#D6001C] hover:bg-red-700 text-white font-black text-xs uppercase tracking-widest rounded-full transition-all shadow cursor-pointer flex items-center justify-center gap-1.5"
+                        disabled={bookingSubmitting}
+                        className="w-full py-3 bg-[#D6001C] hover:bg-red-700 text-white font-black text-xs uppercase tracking-widest rounded-full transition-all shadow cursor-pointer flex items-center justify-center gap-1.5 disabled:opacity-60 disabled:cursor-wait"
                       >
                         <Calendar size={13} />
-                        <span>Confirm Appointment</span>
+                        <span>{bookingSubmitting ? 'Sending…' : 'Confirm Appointment'}</span>
                       </button>
                     </motion.form>
                   ) : (
@@ -685,8 +758,8 @@ export default function HomeView({ setCurrentPage }: HomeViewProps) {
                       </div>
                       
                       <div className="space-y-1">
-                        <h4 className="text-base font-black text-slate-900 uppercase tracking-wide">Appointment Reserved!</h4>
-                        <p className="text-[11px] text-slate-500 font-medium">Hello <strong className="text-slate-800">{bookingForm.name}</strong>, your file was registered with DOC Diagnostics.</p>
+                        <h4 className="text-base font-black text-slate-900 uppercase tracking-wide">Request Received!</h4>
+                        <p className="text-[11px] text-slate-500 font-medium">Hello <strong className="text-slate-800">{bookingForm.name}</strong>, your request was sent to DOC Diagnostics front desk.</p>
                       </div>
 
                       <div className="p-4 bg-slate-50 rounded-xl border border-slate-100 text-left text-[11px] space-y-2">
@@ -700,7 +773,7 @@ export default function HomeView({ setCurrentPage }: HomeViewProps) {
                         </div>
                         <div className="flex justify-between font-semibold border-t border-slate-200 pt-2 text-[#D6001C]">
                           <span>Status:</span>
-                          <span className="uppercase tracking-widest font-black">Active Triage Slot Held &bull; Live</span>
+                          <span className="uppercase tracking-widest font-black">Pending Confirmation</span>
                         </div>
                       </div>
 
@@ -720,13 +793,19 @@ export default function HomeView({ setCurrentPage }: HomeViewProps) {
 
             </div>
           </div>
-        </div>
+        </motion.div>
       </section>
 
       {/* 7. LAtest HEALTH TIPS & NEWS SECTION (3 BLOG CARDS) */}
       <section className="py-20 bg-slate-50" id="home-news">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.5 }}
+          className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"
+        >
+
           <div className="text-center max-w-3xl mx-auto space-y-3 mb-16">
             <span className="text-xs font-extrabold text-[#D6001C] uppercase tracking-widest bg-red-50 px-3 py-1 rounded-full">
               Clinical Journal
@@ -779,13 +858,19 @@ export default function HomeView({ setCurrentPage }: HomeViewProps) {
             ))}
           </div>
 
-        </div>
+        </motion.div>
       </section>
 
       {/* 8. Patient Testimonials & Trust Stories */}
       <section className="py-20 bg-white" id="patient-stories">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.5 }}
+          className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"
+        >
+
           <div className="text-center max-w-2xl mx-auto space-y-3 mb-16">
             <span className="text-xs font-extrabold text-[#D6001C] uppercase tracking-widest bg-red-50 px-3 py-1 rounded-full">
               Patient Testimonials
@@ -1035,12 +1120,18 @@ export default function HomeView({ setCurrentPage }: HomeViewProps) {
             </div>
           </div>
 
-        </div>
+        </motion.div>
       </section>
 
       {/* 9. Live Hours & Location Preview (Trust indicators) */}
       <section className="py-16 bg-slate-50 border-t border-slate-100" id="hours-and-locations">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.5 }}
+          className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"
+        >
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
             
             {/* Left - Campus locations */}
@@ -1116,7 +1207,7 @@ export default function HomeView({ setCurrentPage }: HomeViewProps) {
             </div>
 
           </div>
-        </div>
+        </motion.div>
       </section>
 
     </div>

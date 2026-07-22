@@ -6,6 +6,9 @@ import StaffManagement from './pages/staff/StaffManagement';
 import PatientManagement from './pages/patients/PatientManagement';
 import AppointmentManagement from './pages/appointments/AppointmentManagement';
 import PreRegistrations from './pages/preregistrations/PreRegistrations';
+import AmbulanceRequests from './pages/ambulance/AmbulanceRequests';
+import TeamManagement from './pages/team/TeamManagement';
+import CampusesManagement from './pages/campuses/CampusesManagement';
 import WebsiteCMS from './pages/website/WebsiteCMS';
 import Communications from './pages/communication/Communications';
 import Reports from './pages/reports/Reports';
@@ -41,6 +44,15 @@ export default function AdminDashboard({ demoMode, onDemoSignOut }: AdminDashboa
 
         {/* Pre-Registration */}
         <Route path="preregistrations/*" element={<PreRegistrations />} />
+
+        {/* Ambulance Requests */}
+        <Route path="ambulance/*" element={<AmbulanceRequests />} />
+
+        {/* Team Management */}
+        <Route path="team/*" element={<TeamManagement />} />
+
+        {/* Campuses */}
+        <Route path="campuses/*" element={<CampusesManagement />} />
 
         {/* Communication */}
         <Route path="communication/*" element={<Communications />} />

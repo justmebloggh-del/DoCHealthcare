@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
-import { Page, ContactMessageInput } from '../types';
+import { Page } from '../types';
 import { HOSPITAL_INFO } from '../data';
+import { submitEnquiry } from '../lib/publicForms';
 import { 
   Phone, 
   Mail, 
@@ -34,6 +35,7 @@ export default function ContactView({ setCurrentPage }: ContactViewProps) {
   const [errors, setErrors] = useState<{ [key: string]: string }>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submittedQuery, setSubmittedQuery] = useState<boolean>(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
 
   // Validate form
   const validateContactForm = () => {
@@ -62,23 +64,29 @@ export default function ContactView({ setCurrentPage }: ContactViewProps) {
     return Object.keys(tempErrors).length === 0;
   };
 
-  const handleContactSubmit = (e: React.FormEvent) => {
+  const handleContactSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!validateContactForm()) return;
 
     setIsSubmitting(true);
+    setSubmitError(null);
 
-    setTimeout(() => {
-      setIsSubmitting(false);
-      setSubmittedQuery(true);
-      
-      // Clear
-      setName('');
-      setEmail('');
-      setPhone('');
-      setSubject('');
-      setMessage('');
-    }, 1200);
+    const error = await submitEnquiry({ name, email, phone, subject, message });
+
+    setIsSubmitting(false);
+    if (error) {
+      setSubmitError(error);
+      return;
+    }
+
+    setSubmittedQuery(true);
+
+    // Clear
+    setName('');
+    setEmail('');
+    setPhone('');
+    setSubject('');
+    setMessage('');
   };
 
   return (
@@ -396,6 +404,12 @@ export default function ContactView({ setCurrentPage }: ContactViewProps) {
                 ></textarea>
                 {errors.message && <p className="text-[10px] text-rose-500 font-bold flex items-center gap-1 mt-1 font-sans"><Info size={10} /> {errors.message}</p>}
               </div>
+
+              {submitError && (
+                <p className="text-xs text-rose-600 font-bold bg-rose-50 border border-rose-100 rounded-xl px-3.5 py-2.5 flex items-center gap-1.5">
+                  <Info size={12} /> {submitError}
+                </p>
+              )}
 
               {/* Submit enquiry */}
               <button

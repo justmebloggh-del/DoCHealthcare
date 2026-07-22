@@ -1,20 +1,20 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# DOC Healthcare
 
-# Run and deploy your AI Studio app
-
-This contains everything you need to run your app locally.
-
-View your app in AI Studio: https://ai.studio/apps/05da43c7-1dd6-4a42-9e7b-60e97f2bff52
+Marketing site, patient portal, and admin dashboard for DOC Healthcare (Teshie, Accra),
+built with React, Vite, Tailwind CSS, and Supabase.
 
 ## Run Locally
 
-**Prerequisites:**  Node.js
-
+**Prerequisites:** Node.js
 
 1. Install dependencies:
    `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
+2. Copy `.env.example` to `.env.local` and fill in your Supabase project's URL and anon key
+   (see [docs/LOCAL_SETUP.md](docs/LOCAL_SETUP.md))
 3. Run the app:
    `npm run dev`
+
+## Docs
+
+- [docs/LOCAL_SETUP.md](docs/LOCAL_SETUP.md) — local development setup
+- [docs/SCHEMA.md](docs/SCHEMA.md) — database schema and RLS reference

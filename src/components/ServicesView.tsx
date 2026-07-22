@@ -1,19 +1,20 @@
 import React, { useState } from 'react';
 import { Page } from '../types';
 import { DEPARTMENTS, HOSPITAL_INFO } from '../data';
-import { 
-  Stethoscope, 
-  Baby, 
-  Heart, 
-  Activity, 
-  ShieldAlert, 
-  Beaker, 
-  Phone, 
-  Clock, 
-  User, 
+import {
+  Stethoscope,
+  Baby,
+  Heart,
+  Activity,
+  ShieldAlert,
+  Beaker,
+  Wrench,
+  Venus,
+  Phone,
+  Clock,
   ArrowRight,
-  CheckCircle2, 
-  Calendar 
+  CheckCircle2,
+  Calendar
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 
@@ -33,6 +34,8 @@ export default function ServicesView({ setCurrentPage, setSelectedDeptId }: Serv
       case 'Activity': return <Activity className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />;
       case 'ShieldAlert': return <ShieldAlert className="w-5 h-5 text-rose-500" />;
       case 'Beaker': return <Beaker className="w-5 h-5 text-sky-600 dark:text-sky-400" />;
+      case 'Wrench': return <Wrench className="w-5 h-5 text-amber-600 dark:text-amber-400" />;
+      case 'Venus': return <Venus className="w-5 h-5 text-pink-600 dark:text-pink-400" />;
       default: return <Stethoscope className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />;
     }
   };
@@ -90,11 +93,6 @@ export default function ServicesView({ setCurrentPage, setSelectedDeptId }: Serv
                 <h4 className="font-bold text-sm tracking-tight truncate leading-tight">
                   {dept.name}
                 </h4>
-                <p className={`text-[10px] truncate ${
-                  activeDeptId === dept.id ? 'text-emerald-100' : 'text-amber-500'
-                }`}>
-                  Lead: {dept.headOfDepartment.split(',')[0]}
-                </p>
               </div>
             </button>
           ))}
@@ -154,21 +152,8 @@ export default function ServicesView({ setCurrentPage, setSelectedDeptId }: Serv
                 </div>
               </div>
 
-              {/* Head / Contact Metadata Block */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 border-t border-slate-100 dark:border-slate-800 pt-6">
-                
-                {/* Consultant */}
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-605 dark:text-emerald-400 flex items-center justify-center font-bold">
-                    <User size={18} />
-                  </div>
-                  <div>
-                    <span className="text-[9px] uppercase font-bold text-slate-400 block leading-none">Head of Department</span>
-                    <strong className="text-xs font-extrabold text-slate-950 dark:text-white block mt-0.5">
-                      {activeDept.headOfDepartment}
-                    </strong>
-                  </div>
-                </div>
+              {/* Contact Metadata Block */}
+              <div className="border-t border-slate-100 dark:border-slate-800 pt-6">
 
                 {/* Direct emergency code */}
                 <div className="flex items-center gap-3">

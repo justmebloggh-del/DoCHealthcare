@@ -5,7 +5,8 @@ import {
   Star, HelpCircle, Newspaper, Tag, Film, Users, UserSquare2, CalendarDays,
   User, KeyRound, FileText, Calendar, ClipboardList, CalendarRange,
   UserPlus, CheckCircle2, XCircle, MessageSquare, Mail, BarChart3,
-  Shield, Settings, ScrollText, ChevronDown, ChevronRight, PanelLeftClose, PanelLeftOpen
+  Shield, Settings, ScrollText, ChevronDown, ChevronRight, PanelLeftClose, PanelLeftOpen,
+  Ambulance, MapPin
 } from 'lucide-react';
 
 interface NavItem {
@@ -39,6 +40,7 @@ const navSections: NavSection[] = [
       { id: 'gallery', label: 'Gallery', path: '/admin/website/gallery', icon: ImageIcon },
       { id: 'testimonials', label: 'Testimonials', path: '/admin/website/testimonials', icon: Star },
       { id: 'faqs', label: 'FAQs', path: '/admin/website/faqs', icon: HelpCircle },
+      { id: 'campuses', label: 'Campuses', path: '/admin/campuses', icon: MapPin },
     ]
   },
   {
@@ -53,8 +55,7 @@ const navSections: NavSection[] = [
     id: 'staff', label: 'Staff Management', icon: Users,
     items: [
       { id: 'all-staff', label: 'All Staff', path: '/admin/staff', icon: Users },
-      { id: 'doctors', label: 'Doctors', path: '/admin/staff/doctors', icon: Stethoscope },
-      { id: 'team', label: 'Team Display', path: '/admin/staff/team', icon: UserSquare2 },
+      { id: 'team', label: 'Team Management', path: '/admin/team', icon: UserSquare2 },
       { id: 'schedules', label: 'Schedules', path: '/admin/staff/schedules', icon: CalendarDays },
     ]
   },
@@ -80,6 +81,12 @@ const navSections: NavSection[] = [
       { id: 'prereg-new', label: 'New Registrations', path: '/admin/preregistrations', icon: UserPlus },
       { id: 'prereg-approved', label: 'Approved', path: '/admin/preregistrations/approved', icon: CheckCircle2 },
       { id: 'prereg-rejected', label: 'Rejected', path: '/admin/preregistrations/rejected', icon: XCircle },
+    ]
+  },
+  {
+    id: 'ambulance', label: 'Ambulance Requests', icon: Ambulance,
+    items: [
+      { id: 'ambulance-all', label: 'All Requests', path: '/admin/ambulance', icon: Ambulance },
     ]
   },
   {
